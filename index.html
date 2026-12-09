@@ -1,120 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🚀Le Coin Français avec Mme Bourke</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Coin Français avec Mme Bourke</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#FFF8E8;color:#233}
-.header{background:linear-gradient(135deg,#4361EE,#7B2CBF,#FF6B6B);color:white;text-align:center;padding:50px 20px 90px;border-radius:0 0 50px 50px;position:relative;box-shadow:0 8px 25px rgba(0,0,0,.2)}
-.header:after{content:'';position:absolute;left:0;right:0;bottom:-25px;height:50px;background:#FFF8E8;border-radius:50% 50% 0 0/100% 100% 0 0}
-.container{max-width:1200px;margin:auto;padding:40px 20px}
-.hero{font-size:clamp(2rem,5vw,4rem);font-weight:bold}
-.subtitle{font-size:1.4rem}
-.emoji{font-size:1.8rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#fff;border-radius:25px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:.2s}
-.card:hover{transform:translateY(-4px)}
-.checkin{background:#95D5B2;border-radius:25px;padding:20px;margin-bottom:25px}
-button{background:#4361EE;color:#fff;border:none;padding:12px 18px;border-radius:12px}
-select{padding:10px;border-radius:10px;width:100%;margin:8px 0}
-#result{font-weight:bold;margin-top:10px}
-</style>
-</head>
+:root{--blue:#4361ee;--purple:#7b2cbf;--pink:#ff6b6b;--cream:#fff8e8;--ink:#253047;--mint:#95d5b2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));color:white;text-align:center;padding:42px 18px 58px;border-radius:0 0 38px 38px}
+header h1{font-size:clamp(2rem,5vw,3.5rem);margin:0}header p{font-size:1.15rem}
+main{max-width:1100px;margin:auto;padding:24px 18px 50px}.checkin,.panel,.card{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 12px #25304716;margin-bottom:20px}
+.checkin{background:var(--mint)}h2{color:#432a91}.filters,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-weight:bold}select,input{display:block;width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;margin-top:5px;font:inherit;background:white}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:15px 0}
+.tabs button[aria-pressed=true]{background:var(--purple)}.flash{min-height:165px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;display:grid;place-items:center;text-align:center;font-size:2rem;font-weight:bold;padding:20px;cursor:pointer}
+.flash small{display:block;font-size:.95rem;font-weight:normal}.center{text-align:center}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.answers button{min-height:55px}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pairs button{background:#eee9ff;color:#352079;min-height:58px}.pairs button.selected{background:#ffe08a}.pairs button.done{background:#d7f4e4;color:#14532d}.feedback{min-height:28px;font-weight:bold;text-align:center;margin:12px}.hidden{display:none!important}.section-title{text-align:center;margin:40px 0 8px}.muted{text-align:center;max-width:700px;margin:0 auto 20px}
+@media(max-width:520px){main{padding:18px 12px}.flash{font-size:1.6rem}}
+</style></head>
 <body>
-<div class="header">
-<div class="hero">🚀🇫🇷 Le Coin Français 🇫🇷🚀</div>
-<h2>avec Mme Bourke</h2>
-<div class="emoji">🇫🇷 🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div>
-<h2 id="greeting">Salut tout le monde !</h2>
-<p class="subtitle">🚀 Ton aventure française commence ici !</p>
+<header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 style="color:white">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
+<main>
+<section class="checkin"><h2>🌤️ Check-in quotidien</h2><p><strong>Quelle est la date aujourd'hui ?</strong></p><div class="filters">
+<label>Le jour<select id="day"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
+<label>La date<select id="date"></select></label><label>Le mois<select id="month"><option>janvier</option><option>février</option><option>mars</option><option>avril</option><option>mai</option><option>juin</option><option>juillet</option><option>août</option><option>septembre</option><option>octobre</option><option>novembre</option><option>décembre</option></select></label></div>
+<p><strong>Quel temps fait-il ?</strong></p><select id="weather"><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il fait gris</option></select>
+<button id="checkinBtn">Valider</button><p id="checkinResult" aria-live="polite"></p></section>
+
+<h2 class="section-title">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
+<div class="panel"><div class="filters">
+<label>Mon année<select id="year"><option value="all">Toutes les années</option><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option><option value="5">5e année</option><option value="6">6e année</option></select></label>
+<label>Mon thème<select id="topic"><option value="all">Tous les thèmes</option><option value="maison">La maison</option><option value="famille">La famille</option><option value="vacances">Les vacances</option><option value="nourriture">La nourriture</option><option value="loisirs">Les loisirs</option><option value="environnement">L'environnement</option></select></label></div>
+<div class="tabs"><button data-tab="flash" aria-pressed="true">🃏 Flashcards</button><button data-tab="quiz" aria-pressed="false">❓ Quiz</button><button data-tab="match" aria-pressed="false">🔗 Associations</button><button data-tab="spell" aria-pressed="false">✍️ Orthographe</button></div>
+<section id="flashPanel"><h3>🃏 Les flashcards</h3><p class="center" id="flashCount"></p><div class="flash" id="flashCard" tabindex="0" role="button"><div><span id="flashWord">Bonjour</span><small id="flashTip">Clique pour voir la traduction</small></div></div><div class="actions"><button class="secondary" id="prev">← Précédent</button><button id="flip">Retourner</button><button class="secondary" id="next">Suivant →</button></div></section>
+<section id="quizPanel" class="hidden"><h3>❓ Le quiz</h3><p class="center" id="quizCount"></p><h2 class="center" id="question"></h2><div class="answers" id="answers"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><div class="actions"><button id="quizNext" class="hidden">Question suivante</button></div></section>
+<section id="matchPanel" class="hidden"><h3>🔗 Trouve les bonnes associations</h3><p>Choisis un mot français puis sa traduction anglaise.</p><div class="pairs" id="pairs"></div><p class="feedback" id="matchFeedback" aria-live="polite"></p><div class="actions"><button class="secondary" id="restartMatch">Recommencer</button></div></section>
+<section id="spellPanel" class="hidden"><h3>✍️ À toi d'écrire !</h3><p class="center" id="spellCount"></p><h2 class="center" id="spellQuestion"></h2><label for="spellAnswer">Écris le mot en français</label><input id="spellAnswer" placeholder="Ta réponse..." autocomplete="off"><div class="actions"><button id="checkSpell">Vérifier</button><button class="secondary" id="nextSpell">Suivant</button></div><p class="feedback" id="spellFeedback" aria-live="polite"></p></section>
 </div>
-<div class="container">
-<div class="checkin">
-<h2>🌤️ Check-In Quotidien</h2>
-<p><strong>Quelle est la date aujourd'hui ?</strong></p>
-<select>
-<option>lundi</option>
-<option>mardi</option>
-<option>mercredi</option>
-<option>jeudi</option>
-<option>vendredi</option>
-<option>samedi</option>
-<option>dimanche</option>
-</select>
 
-<select>
-<option>1</option>
-<option>2</option>
-<option>3</option>
-<option>4</option>
-<option>5</option>
-<option>6</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10</option>
-<option>11</option>
-<option>12</option>
-<option>13</option>
-<option>14</option>
-<option>15</option>
-<option>16</option>
-<option>17</option>
-<option>18</option>
-<option>19</option>
-<option>20</option>
-<option>21</option>
-<option>22</option>
-<option>23</option>
-<option>24</option>
-<option>25</option>
-<option>26</option>
-<option>27</option>
-<option>28</option>
-<option>29</option>
-<option>30</option>
-<option>31</option>
-</select>
-
-<select>
-<option>janvier</option>
-<option>février</option>
-<option>mars</option>
-<option>avril</option>
-<option>mai</option>
-<option>juin</option>
-<option>juillet</option>
-<option>août</option>
-<option>septembre</option>
-<option>octobre</option>
-<option>novembre</option>
-<option>décembre</option>
-</select>
-
-<span id="year"></span>
-
+<h2 class="section-title">🌟 Explore aussi</h2><div class="grid">
+<article class="card"><h3>🎵 Musique française</h3><p>Découvre Angèle, Stromae, Indila et bien d'autres artistes.</p></article>
+<article class="card"><h3>🎬 Séries françaises</h3><p>Lupin, Extra French et d'autres recommandations pour pratiquer ton français.</p></article>
+<article class="card"><h3>📖 Révision</h3><p>Des idées pour réviser les thèmes du Junior Cycle et du Leaving Cert.</p></article>
+<article class="card"><h3>🏆 Défis &amp; badges</h3><p>Relève les défis, entraîne-toi régulièrement et célèbre tes progrès !</p></article>
+<article class="card"><h3>⭐ Mot du jour</h3><p><strong>Formidable</strong> = amazing.</p></article>
+<article class="card"><h3>♿ Accessibilité</h3><p>Lis à ton rythme : les activités sont simples à utiliser et faciles à lire.</p></article></div>
+</main><footer class="center" style="padding:25px">🇫🇷 Le Coin Français avec Mme Bourke</footer>
 <script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
-<p><strong>Quel temps fait-il ?</strong></p>
-<select><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il est couvert</option><option>🌤️ Il y a des éclaircies</option></select>
-<button onclick="done()">Valider</button>
-<div id="result"></div>
-</div>
-<div class="grid">
-<div class="card"><h3>🎵 Musique Française</h3><p>Découvre Angèle, Stromae, Indila et plus.</p></div>
-<div class="card"><h3>🎬 Séries Françaises</h3><p>Lupin, Extra French et d'autres recommandations.</p></div>
-<div class="card"><h3>📚 Révision</h3><p>Junior Cycle & Leaving Cert.</p></div>
-<div class="card"><h3>🏆 Défis & Badges</h3><p>Gagne des badges et des points.</p></div>
-<div class="card"><h3>⭐ Mot du Jour</h3><p><b>Formidable</b> = amazing.</p></div>
-<div class="card"><h3>♿ Accessibilité</h3><p>Texte, couleurs et lecture adaptées.</p></div>
-</div>
-</div>
-<script>
-const greetings=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !','Ça va ?'];
-document.getElementById('greeting').textContent=greetings[Math.floor(Math.random()*greetings.length)];
-function done(){document.getElementById('result').innerHTML='🎉 Bravo ! +10 points ⭐';}
-</script>
-</body></html>
+const $=id=>document.getElementById(id);
+$('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
+for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
+$('checkinBtn').onclick=()=>$('checkinResult').textContent='🎉 Bravo ! +10 points ⭐';
+const words=[
+['maison',[1,2,3],'la maison','the house'],['maison',[1,2,3],'la chambre','the bedroom'],['maison',[1,2,3],'la cuisine','the kitchen'],['maison',[1,2,3],'le salon','the living room'],['maison',[1,2,3],'la salle de bains','the bathroom'],['maison',[2,3,5],'le jardin','the garden'],['maison',[2,3,5],'à côté de','next to'],
+['famille',[1,2,3],'la mère','the mother'],['famille',[1,2,3],'le père','the father'],['famille',[1,2,3],'la sœur','the sister'],['famille',[1,2,3],'le frère','the brother'],['famille',[1,2,3],'les parents','the parents'],['famille',[2,3,5],'les grands-parents','the grandparents'],['famille',[2,3,5],'la fille','the daughter'],
+['vacances',[2,3,5,6],'les vacances','the holidays'],['vacances',[2,3,5,6],'la plage','the beach'],['vacances',[2,3,5,6],'la montagne','the mountains'],['vacances',[2,3,5,6],'l’hôtel','the hotel'],['vacances',[2,3,5,6],'le passeport','the passport'],['vacances',[2,3,5,6],'se baigner','to go swimming'],['vacances',[3,5,6],'faire une randonnée','to go hiking'],['vacances',[3,5,6],'découvrir','to discover'],
+['nourriture',[1,2,3],'le pain','the bread'],['nourriture',[1,2,3],'le fromage','the cheese'],['nourriture',[1,2,3],'une pomme','an apple'],['nourriture',[1,2,3],'l’eau','the water'],['nourriture',[1,2,3],'le poulet','the chicken'],['nourriture',[2,3,5],'les légumes','the vegetables'],['nourriture',[3,5,6],'un repas équilibré','a balanced meal'],
+['loisirs',[1,2,3],'écouter de la musique','to listen to music'],['loisirs',[1,2,3],'regarder la télé','to watch TV'],['loisirs',[1,2,3],'jouer au foot','to play football'],['loisirs',[1,2,3],'danser','to dance'],['loisirs',[2,3,5],'faire du vélo','to go cycling'],['loisirs',[2,3,5],'sortir avec mes amis','to go out with my friends'],['loisirs',[3,5,6],'passer du temps en famille','to spend time with family'],
+['environnement',[3,5,6],'l’environnement','the environment'],['environnement',[3,5,6],'la pollution','pollution'],['environnement',[3,5,6],'recycler','to recycle'],['environnement',[3,5,6],'protéger','to protect'],['environnement',[3,5,6],'les déchets','waste / rubbish'],['environnement',[3,5,6],'le changement climatique','climate change'],['environnement',[5,6],'économiser l’énergie','to save energy'],['environnement',[5,6],'les énergies renouvelables','renewable energies']
+].map(([topic,years,fr,en])=>({topic,years,fr,en}));
+let list=[],fi=0,flipped=false,qi=0,score=0,si=0,matchList=[],selected=null,matched=0,tab='flash';
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function filtered(){let y=$('year').value,t=$('topic').value;return words.filter(w=>(y==='all'||w.years.includes(+y))&&(t==='all'||w.topic===t))}
+function showFlash(){if(!list.length){$('flashWord').textContent='Aucun mot';$('flashTip').textContent='Essaie une autre sélection';$('flashCount').textContent='';return}let w=list[fi];$('flashWord').textContent=flipped?w.en:w.fr;$('flashTip').textContent=flipped?'Clique pour voir le français':'Clique pour voir la traduction';$('flashCount').textContent='Carte '+(fi+1)+' / '+list.length}
+function flip(){if(!list.length)return;flipped=!flipped;showFlash()}
+$('flashCard').onclick=flip;$('flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('flip').onclick=flip;
+$('prev').onclick=()=>{if(list.length){fi=(fi-1+list.length)%list.length;flipped=false;showFlash()}};$('next').onclick=()=>{if(list.length){fi=(fi+1)%list.length;flipped=false;showFlash()}};
+function showQuiz(){if(!list.length){$('question').textContent='Aucun mot pour cette sélection';$('answers').innerHTML='';return}let w=list[qi%list.length];$('quizCount').textContent='Question '+(qi+1)+' · Score : '+score;$('question').textContent='Que veut dire « '+w.fr+' » ?';$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';let opts=shuffle([w.en,...shuffle(list.filter(x=>x!==w)).slice(0,3).map(x=>x.en)]);opts.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===w.en){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+w.en;$('quizCount').textContent='Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(b)})}
+$('quizNext').onclick=()=>{qi=(qi+1)%Math.max(list.length,1);showQuiz()};
+function startMatch(){selected=null;matched=0;if(list.length<2){$('pairs').textContent='Choisis un thème avec au moins deux mots.';return}let chosen=shuffle(list).slice(0,Math.min(6,list.length));matchList=shuffle([...chosen.map((w,i)=>({id:i,side:'fr',text:w.fr})),...chosen.map((w,i)=>({id:i,side:'en',text:w.en}))]);$('pairs').innerHTML='';$('matchFeedback').textContent='';matchList.forEach((w,i)=>{let b=document.createElement('button');b.textContent=w.text;b.onclick=()=>choosePair(i,b);$('pairs').append(b)})}
+function choosePair(i,b){if(b.disabled)return;if(selected===null){selected={i,b};b.classList.add('selected');return}let first=selected;first.b.classList.remove('selected');if(first.i===i){selected=null;return}let a=matchList[first.i],c=matchList[i];if(a.id===c.id&&a.side!==c.side){first.b.classList.add('done');b.classList.add('done');first.b.disabled=b.disabled=true;matched++;$('matchFeedback').textContent=matched===matchList.length/2?'Excellent ! Toutes les paires sont trouvées ! 🏆':'Bien joué !'}else $('matchFeedback').textContent='Essaie encore !';selected=null}
+$('restartMatch').onclick=startMatch;
+function showSpell(){if(!list.length){$('spellQuestion').textContent='Aucun mot pour cette sélection';return}let w=list[si%list.length];$('spellCount').textContent='Mot '+(si+1)+' / '+list.length;$('spellQuestion').textContent='Translate : '+w.en;$('spellAnswer').value='';$('spellFeedback').textContent=''}
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'");
+$('checkSpell').onclick=()=>{if(!list.length)return;let correct=list[si%list.length].fr;$('spellFeedback').textContent=norm($('spellAnswer').value)===norm(correct)?'Bravo ! Bonne orthographe ! ⭐':'La réponse est : '+correct};
+$('spellAnswer').onkeydown=e=>{if(e.key==='Enter')$('checkSpell').click()};$('nextSpell').onclick=()=>{if(list.length){si=(si+1)%list.length;showSpell()}};
+function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));['flash','quiz','match','spell'].forEach(x=>$(x+'Panel').classList.toggle('hidden',x!==t));if(t==='match')startMatch();if(t==='quiz')showQuiz();if(t==='spell')showSpell()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function refresh(){list=filtered();fi=qi=si=score=0;flipped=false;showFlash();if(tab==='quiz')showQuiz();if(tab==='match')startMatch();if(tab==='spell')showSpell()}
+$('year').onchange=refresh;$('topic').onchange=refresh;refresh();
+</script></body></html>
