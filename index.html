@@ -52,9 +52,39 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 .resource-layout .card{padding:16px;margin-bottom:0}
 @media(max-width:760px){.resource-layout{grid-template-columns:1fr}.resource-layout>.panel{height:auto}}
 
+
+/* Sticky responsive navigation */
+.site-nav{position:sticky;top:0;z-index:1000;background:#432a91;box-shadow:0 3px 10px #1c17402b;padding:8px 14px}
+.nav-links{max-width:1100px;margin:auto;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-links a{color:white;text-decoration:none;font-weight:700;padding:9px 13px;border-radius:10px;white-space:nowrap;transition:background .15s ease}
+.nav-links a:hover,.nav-links a:focus-visible{background:#ffffff2b;outline:2px solid #fff;outline-offset:1px}
+.nav-toggle{display:none;background:#fff;color:#432a91;font-weight:700;padding:9px 14px;border-radius:9px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+#vocabulaire,#motMystere,#expressionDuJour,#presseFrancophone,#cinema{scroll-margin-top:78px}
+@media(max-width:680px){
+ .site-nav{padding:8px 12px}
+ .nav-toggle{display:block;margin:0 auto}
+ .nav-links{display:none;flex-direction:column;align-items:stretch;padding:8px 0 4px;gap:3px}
+ .site-nav.menu-open .nav-links{display:flex}
+ .nav-links a{text-align:center;padding:10px}
+}
+
 </style></head>
-<body>
+<body id="top">
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
+
+<nav class="site-nav" id="siteNav" aria-label="Navigation principale">
+<button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+<div class="nav-links" id="navLinks">
+<a href="#top">🏠 Accueil</a>
+<a href="#vocabulaire">📚 Vocabulaire</a>
+<a href="#motMystere">🎮 Jeux</a>
+<a href="#expressionDuJour">💬 Expressions</a>
+<a href="#presseFrancophone">📰 Presse</a>
+<a href="#cinema">🎬 Cinéma</a>
+</div>
+</nav>
+
 <main>
 <section class="checkin"><h2>🌤️ Check-in quotidien</h2><p><strong>Quelle est la date aujourd'hui ?</strong></p><div class="filters">
 <label>Le jour<select id="day"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
@@ -91,7 +121,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <p id="wordleHelp" class="muted" style="margin-bottom:0">Astuce : les accents ne sont pas nécessaires pour entrer ta réponse.</p>
 </section>
 
-<h2 class="section-title">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
+<h2 class="section-title" id="vocabulaire">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
 <div class="panel"><div class="filters">
 <label>Mon année<select id="year"><option value="all">Toutes les années</option><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option><option value="5">5e année</option><option value="6">6e année</option></select></label>
 <label>Mon thème<select id="topic"><option value="all">Tous les thèmes</option><option value="maison">La maison</option><option value="famille">La famille</option><option value="vacances">Les vacances</option><option value="nourriture">La nourriture</option><option value="loisirs">Les loisirs</option><option value="environnement">L'environnement</option><option value="verbs">Les verbes</option><option value="ecole">L’école – 1re année</option><option value="numbers">Les nombres</option></select></label></div>
@@ -118,7 +148,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <p class="muted" style="margin-top:16px">💡 Conseil : commence par lire le titre et repérer les mots que tu connais. Essaie ensuite de résumer l’article en deux ou trois phrases en français.</p>
 </section>
 <section class="panel cinema-panel">
-<h2 class="section-title cinema-title">🎬 Ciné &amp; séries en français</h2>
+<h2 class="section-title cinema-title" id="cinema">🎬 Ciné &amp; séries en français</h2>
 <p class="muted">Des films et des séries pour écouter le français en dehors de la classe. Les disponibilités et les langues peuvent changer selon le pays et le titre : vérifie les options audio avant de commencer.</p>
 <div class="grid">
 <article class="card"><h3>🐞 Miraculous : Ladybug &amp; Chat Noir</h3><p><strong>Disney+ · Série · TV-Y7</strong></p><p>Une série animée qui se passe à Paris. Idéale pour entendre des conversations quotidiennes, les salutations, les émotions et le vocabulaire de la ville.</p><p><a href="https://www.disneyplus.com/en-ie/browse/entity-8220ebf4-997c-4874-816d-4fdaa82c4ebb" target="_blank" rel="noopener">Voir sur Disney+</a></p></article>
@@ -142,6 +172,23 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 </main><footer class="center" style="padding:25px">🇫🇷 Le Coin Français avec Mme Bourke</footer>
 <script>
 const $=id=>document.getElementById(id);
+
+/* Mobile navigation menu */
+const navToggle=document.getElementById('navToggle');
+const siteNav=document.getElementById('siteNav');
+if(navToggle&&siteNav){
+ navToggle.addEventListener('click',()=>{
+  const open=siteNav.classList.toggle('menu-open');
+  navToggle.setAttribute('aria-expanded',String(open));
+  navToggle.textContent=open?'✕ Fermer':'☰ Menu';
+ });
+ siteNav.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
+  siteNav.classList.remove('menu-open');
+  navToggle.setAttribute('aria-expanded','false');
+  navToggle.textContent='☰ Menu';
+ }));
+}
+
 const idioms=[["J’en ai ras le bol du bac / J’en ai marre du bac","I am sick of the Leaving Cert"],["Je travaille d’arrache-pied","I am working flat out"],["C’est la barbe","It’s a pain / it’s boring"],["C’est du gâteau","It’s a piece of cake"],["Je m’en tirerai","I will pull through"],["Je me donne à fond / Je travaille à fond","I am giving my all / I am working so hard"],["J’ai du pain sur la planche","I have a lot on my plate"],["Ce n’est pas la mer à boire","It’s not too difficult"],["Il ne faut rien laisser au hasard","You can’t leave anything to chance"],["Je garde mon sang-froid","I am keeping calm / cool"],["Après la pluie, le beau temps","There is light at the end of the tunnel"],["Vouloir, c’est pouvoir","Where there’s a will, there’s a way"],["Je suis désolé, j’ai perdu le fil (de l’histoire)","I am sorry I lost my train of thought"],["Je serai aux anges, si j’obtenais les points nécessaires pour mon cours.","I will be over the moon if I get the necessary points for my course"],["Ce n’est pas ma tasse de thé","It’s not my cup of tea"],["C’est ma bête noire !","It’s my pet hate"],["On ne fait pas d’omelette sans casser des œufs","No pain, no gain"],["Ça vaut le coup","It’s worth it"],["On n’est pas aux pièces !","We are not in a hurry!"],["Ça casse pas trois pattes à un canard.","It’s nothing to write home about / It’s no great shakes"]];
 const idiomDay=Math.floor(Date.now()/86400000);
 const idiomToday=idioms[((idiomDay%idioms.length)+idioms.length)%idioms.length];
