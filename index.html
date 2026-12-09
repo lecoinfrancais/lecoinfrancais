@@ -42,6 +42,16 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 .wordle-legend span{display:inline-flex;align-items:center;gap:5px}.wordle-swatch{width:15px;height:15px;border-radius:4px;display:inline-block}
 @media(max-width:420px){.wordle-row{grid-template-columns:repeat(5,42px);gap:5px}.wordle-cell{width:42px;height:42px}.wordle-key{min-width:24px;padding:9px 5px}}
 
+
+/* Responsive side-by-side resource sections */
+.resource-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin:28px 0}
+.resource-layout>.panel{min-width:0;height:100%;margin-bottom:0}
+.resource-layout .section-title{margin-top:4px}
+.resource-layout .muted{margin-bottom:16px}
+.resource-layout .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.resource-layout .card{padding:16px;margin-bottom:0}
+@media(max-width:760px){.resource-layout{grid-template-columns:1fr}.resource-layout>.panel{height:auto}}
+
 </style></head>
 <body>
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
@@ -93,6 +103,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 </div>
 
 
+<div class="resource-layout" id="resourceLayout">
 <section class="panel" id="presseFrancophone" style="margin-top:32px">
 <h2 class="section-title">📰 La Presse Francophone</h2>
 <p class="muted">Lis, écoute et découvre l’actualité en français ! Choisis un site selon ton niveau et tes intérêts.</p>
@@ -106,7 +117,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 </div>
 <p class="muted" style="margin-top:16px">💡 Conseil : commence par lire le titre et repérer les mots que tu connais. Essaie ensuite de résumer l’article en deux ou trois phrases en français.</p>
 </section>
-
+<section class="panel cinema-panel">
 <h2 class="section-title cinema-title">🎬 Ciné &amp; séries en français</h2>
 <p class="muted">Des films et des séries pour écouter le français en dehors de la classe. Les disponibilités et les langues peuvent changer selon le pays et le titre : vérifie les options audio avant de commencer.</p>
 <div class="grid">
@@ -118,6 +129,9 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <article class="card"><h3>🎄 Miraculous : Un Noël à Paris</h3><p><strong>Netflix · Spécial · PG</strong></p><p>Un épisode spécial de Noël avec Ladybug et Chat Noir. La fiche Netflix indique l’audio français et les sous-titres français. Utile pour le vocabulaire de Noël et de l’hiver.</p><p><a href="https://www.netflix.com/ie/title/80163222" target="_blank" rel="noopener">Voir sur Netflix</a></p></article>
 </div>
 <p class="muted"><strong>Conseil pour la classe :</strong> choisis l’audio français et, si nécessaire, les sous-titres français.</p>
+</section>
+</div>
+
 <h2 class="section-title">🌟 Explore aussi</h2><div class="grid">
 <article class="card"><h3>🎵 Musique française</h3><p>Découvre Angèle, Stromae, Indila et bien d'autres artistes.</p></article>
 <article class="card"><h3>🎬 Séries françaises</h3><p>Lupin, Extra French et d'autres recommandations pour pratiquer ton français.</p></article>
