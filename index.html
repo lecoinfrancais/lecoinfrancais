@@ -299,7 +299,7 @@ const normWord=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/Œ/
 let target='',attempt=0,finished=false,history=[],keyStates={};
 const board=$('wordleBoard'),input=$('wordleGuess'),message=$('wordleMessage'),keyboard=$('wordleKeyboard');
 function newGame(){
-const level=$('wordleLevel').value,bank=banks[level];
+const level=$('wordleLevel').value,bank=banks[level].filter(w=>normWord(w).length===5);
 target=bank[Math.floor(Math.random()*bank.length)];attempt=0;finished=false;history=[];keyStates={};
 input.value='';input.disabled=false;$('wordleSubmit').disabled=false;
 message.textContent='Bonne chance !';board.innerHTML='';keyboard.innerHTML='';
