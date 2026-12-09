@@ -16,7 +16,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:15px 0}
 .tabs button[aria-pressed=true]{background:var(--purple)}.flash{min-height:165px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;display:grid;place-items:center;text-align:center;font-size:2rem;font-weight:bold;padding:20px;cursor:pointer}
 .flash small{display:block;font-size:.95rem;font-weight:normal}.center{text-align:center}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
-.answers button{min-height:55px}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pairs button{background:#eee9ff;color:#352079;min-height:58px}.pairs button.selected{background:#ffe08a}.pairs button.done{background:#d7f4e4;color:#14532d}.feedback{min-height:28px;font-weight:bold;text-align:center;margin:12px}.hidden{display:none!important}.section-title{text-align:center;margin:40px 0 8px}.muted{text-align:center;max-width:700px;margin:0 auto 20px}
+.answers button{min-height:55px}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pairs button{background:#eee9ff;color:#352079;min-height:58px}.pairs button.selected{background:#ffe08a}.pairs button.done{background:#d7f4e4;color:#14532d}.feedback{min-height:28px;font-weight:bold;text-align:center;margin:12px}.hidden{display:none!important}.section-title{text-align:center;margin:40px 0 8px}.cinema-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.8rem,3.2vw,2.35rem);font-weight:700;letter-spacing:.02em;color:var(--purple);margin-top:44px;margin-bottom:12px}.muted{text-align:center;max-width:700px;margin:0 auto 20px}
 @media(max-width:520px){main{padding:18px 12px}.flash{font-size:1.6rem}}
 </style></head>
 <body>
@@ -50,7 +50,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <section id="spellPanel" class="hidden"><h3>✍️ À toi d'écrire !</h3><p class="center" id="spellCount"></p><h2 class="center" id="spellQuestion"></h2><div class="actions hidden" id="numberSpellAudio"><button type="button" id="speakSpellNumber">🔊 Écouter le nombre</button><button type="button" id="speakSpellNumberSlow">🐢 Plus lentement</button></div><label for="spellAnswer">Écris le mot en français</label><input id="spellAnswer" placeholder="Ta réponse..." autocomplete="off"><div class="actions"><button id="checkSpell">Vérifier</button><button class="secondary" id="nextSpell">Suivant</button></div><p class="feedback" id="spellFeedback" aria-live="polite"></p></section>
 </div>
 
-<h2 class="section-title">🎬 Ciné &amp; séries en français</h2>
+<h2 class="section-title cinema-title">🎬 Ciné &amp; séries en français</h2>
 <p class="muted">Des films et des séries pour écouter le français en dehors de la classe. Les disponibilités et les langues peuvent changer selon le pays et le titre : vérifie les options audio avant de commencer.</p>
 <div class="grid">
 <article class="card"><h3>🐞 Miraculous : Ladybug &amp; Chat Noir</h3><p><strong>Disney+ · Série · TV-Y7</strong></p><p>Une série animée qui se passe à Paris. Idéale pour entendre des conversations quotidiennes, les salutations, les émotions et le vocabulaire de la ville.</p><p><a href="https://www.disneyplus.com/en-ie/browse/entity-8220ebf4-997c-4874-816d-4fdaa82c4ebb" target="_blank" rel="noopener">Voir sur Disney+</a></p></article>
