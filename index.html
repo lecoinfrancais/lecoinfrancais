@@ -29,6 +29,16 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <div class="panel" style="margin-top:18px;margin-bottom:12px"><h3>😊 Comment es-tu ?</h3><p>Choisis un adjectif pour décrire ta personnalité.</p><div class="filters"><label>Je suis…<select id="personality"><option value="sympa">sympa – nice</option><option value="timide">timide – shy</option><option value="sensible">sensible – sensitive</option><option value="drôle">drôle – funny</option><option value="bavard(e)">bavard(e) – chatty</option><option value="content(e)">content(e) – happy</option><option value="strict(e)">strict(e) – strict</option><option value="intelligent(e)">intelligent(e) – clever</option><option value="souriant(e)">souriant(e) – smiley</option><option value="amusant(e)">amusant(e) – amusing</option><option value="amical(e)">amical(e) – friendly</option><option value="obstiné(e)">obstiné(e) – stubborn</option><option value="maladroit(e)">maladroit(e) – clumsy</option><option value="égoïste">égoïste – selfish</option></select></label></div><p><strong>Ta phrase :</strong> <span id="personalitySentence" aria-live="polite">Je suis sympa.</span></p><p class="muted" style="margin-bottom:0">Tu peux choisir un autre adjectif pour changer ta phrase.</p></div>
 <button id="checkinBtn">Valider</button><p id="checkinResult" aria-live="polite"></p></section>
 
+<section class="panel" id="expressionDuJour" style="border-left:7px solid var(--pink);text-align:center">
+<h2>💬 L’expression idiomatique du jour</h2>
+<p class="muted">Une expression de la fiche de révision de Sixième Année à découvrir chaque jour.</p>
+<h3 id="idiomFrench" style="font-size:1.55rem;color:var(--purple)">J’en ai ras le bol du bac</h3>
+<p id="idiomMeaning" class="hidden"></p>
+<div class="actions"><button type="button" id="idiomReveal">Afficher la traduction</button><button type="button" class="secondary" id="idiomListen">🔊 Écouter</button><button type="button" class="secondary" id="idiomListenSlow">🐢 Plus lentement</button></div>
+<p id="idiomTranslation" aria-live="polite"></p>
+<p class="muted">Essaie de retrouver la traduction avant de la révéler !</p>
+</section>
+
 <h2 class="section-title">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
 <div class="panel"><div class="filters">
 <label>Mon année<select id="year"><option value="all">Toutes les années</option><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option><option value="5">5e année</option><option value="6">6e année</option></select></label>
@@ -60,6 +70,13 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <article class="card"><h3>♿ Accessibilité</h3><p>Lis à ton rythme : les activités sont simples à utiliser et faciles à lire.</p></article></div>
 </main><footer class="center" style="padding:25px">🇫🇷 Le Coin Français avec Mme Bourke</footer>
 <script>
+const idioms=[["J’en ai ras le bol du bac / J’en ai marre du bac","I am sick of the Leaving Cert"],["Je travaille d’arrache-pied","I am working flat out"],["C’est la barbe","It’s a pain / it’s boring"],["C’est du gâteau","It’s a piece of cake"],["Je m’en tirerai","I will pull through"],["Je me donne à fond / Je travaille à fond","I am giving my all / I am working so hard"],["J’ai du pain sur la planche","I have a lot on my plate"],["Ce n’est pas la mer à boire","It’s not too difficult"],["Il ne faut rien laisser au hasard","You can’t leave anything to chance"],["Je garde mon sang-froid","I am keeping calm / cool"],["Après la pluie, le beau temps","There is light at the end of the tunnel"],["Vouloir, c’est pouvoir","Where there’s a will, there’s a way"],["Je suis désolé, j’ai perdu le fil (de l’histoire)","I am sorry I lost my train of thought"],["Je serai aux anges, si j’obtenais les points nécessaires pour mon cours.","I will be over the moon if I get the necessary points for my course"],["Ce n’est pas ma tasse de thé","It’s not my cup of tea"],["C’est ma bête noire !","It’s my pet hate"],["On ne fait pas d’omelette sans casser des œufs","No pain, no gain"],["Ça vaut le coup","It’s worth it"],["On n’est pas aux pièces !","We are not in a hurry!"],["Ça casse pas trois pattes à un canard.","It’s nothing to write home about / It’s no great shakes"]];
+const idiomDay=Math.floor(Date.now()/86400000);
+const idiomToday=idioms[((idiomDay%idioms.length)+idioms.length)%idioms.length];
+$('idiomFrench').textContent=idiomToday[0];
+$('idiomReveal').onclick=()=>{$('idiomTranslation').textContent=$('idiomTranslation').textContent? '':idiomToday[1];$('idiomReveal').textContent=$('idiomTranslation').textContent?'Cacher la traduction':'Afficher la traduction'};
+$('idiomListen').onclick=()=>speakFrench(idiomToday[0],0.82);
+$('idiomListenSlow').onclick=()=>speakFrench(idiomToday[0],0.58);
 const $=id=>document.getElementById(id);
 $('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
 for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
