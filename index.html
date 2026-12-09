@@ -7,7 +7,7 @@
 :root{--blue:#4361ee;--purple:#7b2cbf;--pink:#ff6b6b;--cream:#fff8e8;--ink:#253047;--mint:#95d5b2}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
 header{background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));color:white;text-align:center;padding:42px 18px 58px;border-radius:0 0 38px 38px}
-header h1{font-family:'Fredoka','Trebuchet MS',sans-serif;font-size:clamp(2.35rem,5.8vw,4rem);font-weight:700;letter-spacing:.01em;margin:0;text-shadow:0 2px 3px #24135a30}header p{font-size:1.15rem}
+header h1{font-family:'Fredoka','Trebuchet MS',sans-serif;font-size:clamp(2.35rem,5.8vw,4rem);font-weight:700;letter-spacing:.01em;margin:0;text-shadow:0 2px 3px #24135a30}header .site-subtitle{font-family:'Fredoka','Trebuchet MS',sans-serif;color:white;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:500;letter-spacing:.04em;margin:8px 0 12px;text-shadow:0 1px 2px #24135a25}header p{font-size:1.15rem}
 main{max-width:1100px;margin:auto;padding:24px 18px 50px}.checkin,.panel,.card{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 12px #25304716;margin-bottom:20px}
 .checkin{background:var(--mint)}h2{color:#432a91}.filters,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 label{font-weight:bold}select,input{display:block;width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;margin-top:5px;font:inherit;background:white}
@@ -20,7 +20,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 @media(max-width:520px){main{padding:18px 12px}.flash{font-size:1.6rem}}
 </style></head>
 <body>
-<header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 style="color:white">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
+<header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
 <main>
 <section class="checkin"><h2>🌤️ Check-in quotidien</h2><p><strong>Quelle est la date aujourd'hui ?</strong></p><div class="filters">
 <label>Le jour<select id="day"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
