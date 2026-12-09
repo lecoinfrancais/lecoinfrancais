@@ -70,6 +70,7 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <article class="card"><h3>♿ Accessibilité</h3><p>Lis à ton rythme : les activités sont simples à utiliser et faciles à lire.</p></article></div>
 </main><footer class="center" style="padding:25px">🇫🇷 Le Coin Français avec Mme Bourke</footer>
 <script>
+const $=id=>document.getElementById(id);
 const idioms=[["J’en ai ras le bol du bac / J’en ai marre du bac","I am sick of the Leaving Cert"],["Je travaille d’arrache-pied","I am working flat out"],["C’est la barbe","It’s a pain / it’s boring"],["C’est du gâteau","It’s a piece of cake"],["Je m’en tirerai","I will pull through"],["Je me donne à fond / Je travaille à fond","I am giving my all / I am working so hard"],["J’ai du pain sur la planche","I have a lot on my plate"],["Ce n’est pas la mer à boire","It’s not too difficult"],["Il ne faut rien laisser au hasard","You can’t leave anything to chance"],["Je garde mon sang-froid","I am keeping calm / cool"],["Après la pluie, le beau temps","There is light at the end of the tunnel"],["Vouloir, c’est pouvoir","Where there’s a will, there’s a way"],["Je suis désolé, j’ai perdu le fil (de l’histoire)","I am sorry I lost my train of thought"],["Je serai aux anges, si j’obtenais les points nécessaires pour mon cours.","I will be over the moon if I get the necessary points for my course"],["Ce n’est pas ma tasse de thé","It’s not my cup of tea"],["C’est ma bête noire !","It’s my pet hate"],["On ne fait pas d’omelette sans casser des œufs","No pain, no gain"],["Ça vaut le coup","It’s worth it"],["On n’est pas aux pièces !","We are not in a hurry!"],["Ça casse pas trois pattes à un canard.","It’s nothing to write home about / It’s no great shakes"]];
 const idiomDay=Math.floor(Date.now()/86400000);
 const idiomToday=idioms[((idiomDay%idioms.length)+idioms.length)%idioms.length];
@@ -77,7 +78,7 @@ $('idiomFrench').textContent=idiomToday[0];
 $('idiomReveal').onclick=()=>{$('idiomTranslation').textContent=$('idiomTranslation').textContent? '':idiomToday[1];$('idiomReveal').textContent=$('idiomTranslation').textContent?'Cacher la traduction':'Afficher la traduction'};
 $('idiomListen').onclick=()=>speakFrench(idiomToday[0],0.82);
 $('idiomListenSlow').onclick=()=>speakFrench(idiomToday[0],0.58);
-const $=id=>document.getElementById(id);
+
 $('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
 for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
 $('personality').onchange=()=> $('personalitySentence').textContent='Je suis '+$('personality').value+'.';
