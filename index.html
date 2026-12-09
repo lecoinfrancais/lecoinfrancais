@@ -33,9 +33,71 @@ select{padding:10px;border-radius:10px;width:100%;margin:8px 0}
 <div class="checkin">
 <h2>🌤️ Check-In Quotidien</h2>
 <p><strong>Quelle est la date aujourd'hui ?</strong></p>
-<select><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option></select>
-<select><option>décembre</option><option>janvier</option><option>février</option></select>
-<select><option>2026</option></select>
+<select>
+<option>lundi</option>
+<option>mardi</option>
+<option>mercredi</option>
+<option>jeudi</option>
+<option>vendredi</option>
+<option>samedi</option>
+<option>dimanche</option>
+</select>
+
+<select>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+<option>13</option>
+<option>14</option>
+<option>15</option>
+<option>16</option>
+<option>17</option>
+<option>18</option>
+<option>19</option>
+<option>20</option>
+<option>21</option>
+<option>22</option>
+<option>23</option>
+<option>24</option>
+<option>25</option>
+<option>26</option>
+<option>27</option>
+<option>28</option>
+<option>29</option>
+<option>30</option>
+<option>31</option>
+</select>
+
+<select>
+<option>janvier</option>
+<option>février</option>
+<option>mars</option>
+<option>avril</option>
+<option>mai</option>
+<option>juin</option>
+<option>juillet</option>
+<option>août</option>
+<option>septembre</option>
+<option>octobre</option>
+<option>novembre</option>
+<option>décembre</option>
+</select>
+
+<span id="year"></span>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
 <p><strong>Quel temps fait-il ?</strong></p>
 <select><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il est couvert</option><option>🌤️ Il y a des éclaircies</option></select>
 <button onclick="done()">Valider</button>
