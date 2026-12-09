@@ -31,10 +31,10 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <h2 class="section-title">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
 <div class="panel"><div class="filters">
 <label>Mon année<select id="year"><option value="all">Toutes les années</option><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option><option value="5">5e année</option><option value="6">6e année</option></select></label>
-<label>Mon thème<select id="topic"><option value="all">Tous les thèmes</option><option value="maison">La maison</option><option value="famille">La famille</option><option value="vacances">Les vacances</option><option value="nourriture">La nourriture</option><option value="loisirs">Les loisirs</option><option value="environnement">L'environnement</option></select></label></div>
+<label>Mon thème<select id="topic"><option value="all">Tous les thèmes</option><option value="maison">La maison</option><option value="famille">La famille</option><option value="vacances">Les vacances</option><option value="nourriture">La nourriture</option><option value="loisirs">Les loisirs</option><option value="environnement">L'environnement</option><option value="verbs">Les verbes</option></select></label></div>
 <div class="tabs"><button data-tab="flash" aria-pressed="true">🃏 Flashcards</button><button data-tab="quiz" aria-pressed="false">❓ Quiz</button><button data-tab="match" aria-pressed="false">🔗 Associations</button><button data-tab="spell" aria-pressed="false">✍️ Orthographe</button></div>
 <section id="flashPanel"><h3>🃏 Les flashcards</h3><p class="center" id="flashCount"></p><div class="flash" id="flashCard" tabindex="0" role="button"><div><span id="flashWord">Bonjour</span><small id="flashTip">Clique pour voir la traduction</small></div></div><div class="actions"><button class="secondary" id="prev">← Précédent</button><button id="flip">Retourner</button><button class="secondary" id="next">Suivant →</button></div></section>
-<section id="quizPanel" class="hidden"><h3>❓ Le quiz</h3><p class="center" id="quizCount"></p><h2 class="center" id="question"></h2><div class="answers" id="answers"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><div class="actions"><button id="quizNext" class="hidden">Question suivante</button></div></section>
+<section id="quizPanel" class="hidden"><h3>❓ Le quiz</h3><div id="verbQuizSettings" class="filters hidden"><label>Niveau<select id="verbLevel"><option value="junior">Junior Cycle</option><option value="leaving">Leaving Certificate</option></select></label><label>Direction<select id="verbDirection"><option value="mixed">Mixte</option><option value="fr-en">Français → Anglais</option><option value="en-fr">Anglais → Français</option></select></label></div><p class="center" id="quizCount"></p><h2 class="center" id="question"></h2><div class="answers" id="answers"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><div class="actions"><button id="quizNext" class="hidden">Question suivante</button></div></section>
 <section id="matchPanel" class="hidden"><h3>🔗 Trouve les bonnes associations</h3><p>Choisis un mot français puis sa traduction anglaise.</p><div class="pairs" id="pairs"></div><p class="feedback" id="matchFeedback" aria-live="polite"></p><div class="actions"><button class="secondary" id="restartMatch">Recommencer</button></div></section>
 <section id="spellPanel" class="hidden"><h3>✍️ À toi d'écrire !</h3><p class="center" id="spellCount"></p><h2 class="center" id="spellQuestion"></h2><label for="spellAnswer">Écris le mot en français</label><input id="spellAnswer" placeholder="Ta réponse..." autocomplete="off"><div class="actions"><button id="checkSpell">Vérifier</button><button class="secondary" id="nextSpell">Suivant</button></div><p class="feedback" id="spellFeedback" aria-live="polite"></p></section>
 </div>
@@ -59,6 +59,76 @@ const words=[
 ['nourriture',[1,2,3],'le pain','the bread'],['nourriture',[1,2,3],'le fromage','the cheese'],['nourriture',[1,2,3],'une pomme','an apple'],['nourriture',[1,2,3],'l’eau','the water'],['nourriture',[1,2,3],'le poulet','the chicken'],['nourriture',[2,3,5],'les légumes','the vegetables'],['nourriture',[3,5,6],'un repas équilibré','a balanced meal'],
 ['loisirs',[1,2,3],'écouter de la musique','to listen to music'],['loisirs',[1,2,3],'regarder la télé','to watch TV'],['loisirs',[1,2,3],'jouer au foot','to play football'],['loisirs',[1,2,3],'danser','to dance'],['loisirs',[2,3,5],'faire du vélo','to go cycling'],['loisirs',[2,3,5],'sortir avec mes amis','to go out with my friends'],['loisirs',[3,5,6],'passer du temps en famille','to spend time with family'],
 ['environnement',[3,5,6],'l’environnement','the environment'],['environnement',[3,5,6],'la pollution','pollution'],['environnement',[3,5,6],'recycler','to recycle'],['environnement',[3,5,6],'protéger','to protect'],['environnement',[3,5,6],'les déchets','waste / rubbish'],['environnement',[3,5,6],'le changement climatique','climate change'],['environnement',[5,6],'économiser l’énergie','to save energy'],['environnement',[5,6],'les énergies renouvelables','renewable energies']
+,
+['verbs',[1,2,3,5,6],"aimer","to like / to love"],
+['verbs',[1,2,3,5,6],"parler","to speak"],
+['verbs',[1,2,3,5,6],"regarder","to watch / to look at"],
+['verbs',[1,2,3,5,6],"écouter","to listen to"],
+['verbs',[1,2,3,5,6],"travailler","to work"],
+['verbs',[1,2,3,5,6],"étudier","to study"],
+['verbs',[1,2,3,5,6],"habiter","to live"],
+['verbs',[1,2,3,5,6],"visiter","to visit"],
+['verbs',[1,2,3,5,6],"jouer","to play"],
+['verbs',[1,2,3,5,6],"chanter","to sing"],
+['verbs',[1,2,3,5,6],"manger","to eat"],
+['verbs',[1,2,3,5,6],"danser","to dance"],
+['verbs',[1,2,3,5,6],"porter","to wear / to carry"],
+['verbs',[1,2,3,5,6],"acheter","to buy"],
+['verbs',[1,2,3,5,6],"chercher","to look for"],
+['verbs',[1,2,3,5,6],"emprunter","to borrow"],
+['verbs',[1,2,3,5,6],"téléphoner","to telephone / to call"],
+['verbs',[1,2,3,5,6],"préparer","to prepare"],
+['verbs',[1,2,3,5,6],"voyager","to travel"],
+['verbs',[1,2,3,5,6],"commencer","to begin / to start"],
+['verbs',[1,2,3,5,6],"louer","to rent"],
+['verbs',[1,2,3,5,6],"essayer","to try"],
+['verbs',[1,2,3,5,6],"ajouter","to add"],
+['verbs',[1,2,3,5,6],"annuler","to cancel"],
+['verbs',[1,2,3,5,6],"donner","to give"],
+['verbs',[1,2,3,5,6],"casser","to break"],
+['verbs',[1,2,3,5,6],"coûter","to cost"],
+['verbs',[1,2,3,5,6],"fumer","to smoke"],
+['verbs',[1,2,3,5,6],"gagner","to win / to earn"],
+['verbs',[1,2,3,5,6],"lutter","to fight / to struggle"],
+['verbs',[1,2,3,5,6],"gaspiller","to waste"],
+['verbs',[1,2,3,5,6],"tricher","to cheat"],
+['verbs',[1,2,3,5,6],"rater","to miss / to fail"],
+['verbs',[1,2,3,5,6],"patiner","to skate"],
+['verbs',[1,2,3,5,6],"tuer","to kill"],
+['verbs',[1,2,3,5,6],"trouver","to find"],
+['verbs',[1,2,3,5,6],"choisir","to choose"],
+['verbs',[1,2,3,5,6],"finir","to finish"],
+['verbs',[1,2,3,5,6],"réussir","to succeed"],
+['verbs',[1,2,3,5,6],"grandir","to grow up"],
+['verbs',[1,2,3,5,6],"grossir","to put on weight / to get bigger"],
+['verbs',[1,2,3,5,6],"réfléchir","to think / to reflect"],
+['verbs',[1,2,3,5,6],"remplir","to fill"],
+['verbs',[1,2,3,5,6],"agir","to act"],
+['verbs',[1,2,3,5,6],"bâtir","to build"],
+['verbs',[1,2,3,5,6],"punir","to punish"],
+['verbs',[1,2,3,5,6],"rougir","to blush / to turn red"],
+['verbs',[1,2,3,5,6],"vieillir","to grow old"],
+['verbs',[1,2,3,5,6],"obéir","to obey"],
+['verbs',[1,2,3,5,6],"applaudir","to applaud"],
+['verbs',[1,2,3,5,6],"établir","to establish"],
+['verbs',[1,2,3,5,6],"réunir","to bring together"],
+['verbs',[1,2,3,5,6],"ralentir","to slow down"],
+['verbs',[1,2,3,5,6],"fleurir","to flower / to bloom"],
+['verbs',[1,2,3,5,6],"accomplir","to accomplish"],
+['verbs',[1,2,3,5,6],"attendre","to wait for"],
+['verbs',[1,2,3,5,6],"vendre","to sell"],
+['verbs',[1,2,3,5,6],"perdre","to lose"],
+['verbs',[1,2,3,5,6],"répondre","to answer / to reply"],
+['verbs',[1,2,3,5,6],"entendre","to hear"],
+['verbs',[1,2,3,5,6],"rendre","to give back / to return"],
+['verbs',[1,2,3,5,6],"descendre","to go down / to descend"],
+['verbs',[1,2,3,5,6],"défendre","to defend"],
+['verbs',[1,2,3,5,6],"dépendre","to depend"],
+['verbs',[1,2,3,5,6],"mordre","to bite"],
+['verbs',[1,2,3,5,6],"tondre","to mow / to cut grass"],
+['verbs',[1,2,3,5,6],"fondre","to melt"],
+['verbs',[1,2,3,5,6],"suspendre","to hang / to suspend"],
+['verbs',[1,2,3,5,6],"quitter","to leave"]
 ].map(([topic,years,fr,en])=>({topic,years,fr,en}));
 let list=[],fi=0,flipped=false,qi=0,score=0,si=0,matchList=[],selected=null,matched=0,tab='flash';
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
@@ -67,7 +137,7 @@ function showFlash(){if(!list.length){$('flashWord').textContent='Aucun mot';$('
 function flip(){if(!list.length)return;flipped=!flipped;showFlash()}
 $('flashCard').onclick=flip;$('flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('flip').onclick=flip;
 $('prev').onclick=()=>{if(list.length){fi=(fi-1+list.length)%list.length;flipped=false;showFlash()}};$('next').onclick=()=>{if(list.length){fi=(fi+1)%list.length;flipped=false;showFlash()}};
-function showQuiz(){if(!list.length){$('question').textContent='Aucun mot pour cette sélection';$('answers').innerHTML='';return}let w=list[qi%list.length];$('quizCount').textContent='Question '+(qi+1)+' · Score : '+score;$('question').textContent='Que veut dire « '+w.fr+' » ?';$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';let opts=shuffle([w.en,...shuffle(list.filter(x=>x!==w)).slice(0,3).map(x=>x.en)]);opts.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===w.en){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+w.en;$('quizCount').textContent='Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(b)})}
+function showQuiz(){if(!list.length){$('question').textContent='Aucun mot pour cette sélection';$('answers').innerHTML='';return}const isVerb=$('topic').value==='verbs';$('verbQuizSettings').classList.toggle('hidden',!isVerb);let w=list[qi%list.length];let direction=isVerb?$('verbDirection').value:'fr-en';if(direction==='mixed')direction=Math.random()<.5?'fr-en':'en-fr';let prompt=direction==='fr-en'?'Que veut dire « '+w.fr+' » ?':'Comment dit-on « '+w.en+' » en français ?';let correct=direction==='fr-en'?w.en:w.fr;let pool=shuffle(list.filter(x=>x!==w).map(x=>direction==='fr-en'?x.en:x.fr));let opts=shuffle([correct,...pool.slice(0,3)]);$('quizCount').textContent=(isVerb?($('verbLevel').value==='junior'?'Junior Cycle':'Leaving Certificate')+' · ':'')+'Question '+(qi+1)+' · Score : '+score;$('question').textContent=prompt;$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';opts.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===correct){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+correct;$('quizCount').textContent=(isVerb?($('verbLevel').value==='junior'?'Junior Cycle':'Leaving Certificate')+' · ':'')+'Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(b)})}
 $('quizNext').onclick=()=>{qi=(qi+1)%Math.max(list.length,1);showQuiz()};
 function startMatch(){selected=null;matched=0;if(list.length<2){$('pairs').textContent='Choisis un thème avec au moins deux mots.';return}let chosen=shuffle(list).slice(0,Math.min(6,list.length));matchList=shuffle([...chosen.map((w,i)=>({id:i,side:'fr',text:w.fr})),...chosen.map((w,i)=>({id:i,side:'en',text:w.en}))]);$('pairs').innerHTML='';$('matchFeedback').textContent='';matchList.forEach((w,i)=>{let b=document.createElement('button');b.textContent=w.text;b.onclick=()=>choosePair(i,b);$('pairs').append(b)})}
 function choosePair(i,b){if(b.disabled)return;if(selected===null){selected={i,b};b.classList.add('selected');return}let first=selected;first.b.classList.remove('selected');if(first.i===i){selected=null;return}let a=matchList[first.i],c=matchList[i];if(a.id===c.id&&a.side!==c.side){first.b.classList.add('done');b.classList.add('done');first.b.disabled=b.disabled=true;matched++;$('matchFeedback').textContent=matched===matchList.length/2?'Excellent ! Toutes les paires sont trouvées ! 🏆':'Bien joué !'}else $('matchFeedback').textContent='Essaie encore !';selected=null}
@@ -79,5 +149,5 @@ $('spellAnswer').onkeydown=e=>{if(e.key==='Enter')$('checkSpell').click()};$('ne
 function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));['flash','quiz','match','spell'].forEach(x=>$(x+'Panel').classList.toggle('hidden',x!==t));if(t==='match')startMatch();if(t==='quiz')showQuiz();if(t==='spell')showSpell()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function refresh(){list=filtered();fi=qi=si=score=0;flipped=false;showFlash();if(tab==='quiz')showQuiz();if(tab==='match')startMatch();if(tab==='spell')showSpell()}
-$('year').onchange=refresh;$('topic').onchange=refresh;refresh();
+$('year').onchange=refresh;$('topic').onchange=refresh;$('verbLevel').onchange=()=>{qi=0;score=0;showQuiz()};$('verbDirection').onchange=()=>{qi=0;score=0;showQuiz()};refresh();
 </script></body></html>
