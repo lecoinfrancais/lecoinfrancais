@@ -18,6 +18,30 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 .flash small{display:block;font-size:.95rem;font-weight:normal}.center{text-align:center}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
 .answers button{min-height:55px}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pairs button{background:#eee9ff;color:#352079;min-height:58px}.pairs button.selected{background:#ffe08a}.pairs button.done{background:#d7f4e4;color:#14532d}.feedback{min-height:28px;font-weight:bold;text-align:center;margin:12px}.hidden{display:none!important}.section-title{text-align:center;margin:40px 0 8px}.cinema-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.8rem,3.2vw,2.35rem);font-weight:700;letter-spacing:.02em;color:var(--purple);margin-top:44px;margin-bottom:12px}.muted{text-align:center;max-width:700px;margin:0 auto 20px}
 @media(max-width:520px){main{padding:18px 12px}.flash{font-size:1.6rem}}
+
+/* Le Mot Mystère */
+.wordle-panel{margin:28px 0;padding:24px;background:#fff;border-radius:20px;box-shadow:0 4px 12px #25304712;text-align:center}
+.wordle-panel h2{color:var(--purple);margin-top:0}
+.wordle-controls{display:flex;justify-content:center;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.wordle-controls label{font-weight:700;display:grid;gap:5px;text-align:left}
+.wordle-controls select,.wordle-controls input{font:inherit;padding:10px 12px;border:1px solid #cbd2e1;border-radius:10px;background:white;color:var(--ink)}
+.wordle-board{display:grid;gap:7px;justify-content:center;margin:20px auto}
+.wordle-row{display:grid;grid-template-columns:repeat(5,48px);gap:7px}
+.wordle-cell{width:48px;height:48px;border:2px solid #cbd2e1;border-radius:8px;display:grid;place-items:center;font-size:1.45rem;font-weight:800;text-transform:uppercase}
+.wordle-cell.correct{background:#65a879;border-color:#65a879;color:white}
+.wordle-cell.present{background:#e8bd4d;border-color:#e8bd4d;color:#263047}
+.wordle-cell.absent{background:#7b8290;border-color:#7b8290;color:white}
+.wordle-entry{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.wordle-entry input{width:170px;text-transform:lowercase;text-align:center;letter-spacing:.12em;font-size:1.15rem}
+.wordle-keyboard{display:grid;gap:6px;max-width:440px;margin:16px auto}
+.wordle-keyrow{display:flex;justify-content:center;gap:5px}
+.wordle-key{min-width:28px;padding:10px 7px;border:0;border-radius:7px;background:#e8eaf2;color:#253047;font-weight:700;cursor:pointer}
+.wordle-key.correct{background:#65a879;color:white}.wordle-key.present{background:#e8bd4d;color:#253047}.wordle-key.absent{background:#7b8290;color:white}
+.wordle-message{min-height:28px;font-weight:700;margin:12px 0}
+.wordle-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.wordle-legend span{display:inline-flex;align-items:center;gap:5px}.wordle-swatch{width:15px;height:15px;border-radius:4px;display:inline-block}
+@media(max-width:420px){.wordle-row{grid-template-columns:repeat(5,42px);gap:5px}.wordle-cell{width:42px;height:42px}.wordle-key{min-width:24px;padding:9px 5px}}
+
 </style></head>
 <body>
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
@@ -37,6 +61,24 @@ button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;fl
 <div class="actions"><button type="button" id="idiomReveal">Afficher la traduction</button><button type="button" class="secondary" id="idiomListen">🔊 Écouter</button><button type="button" class="secondary" id="idiomListenSlow">🐢 Plus lentement</button></div>
 <p id="idiomTranslation" aria-live="polite"></p>
 <p class="muted">Essaie de retrouver la traduction avant de la révéler !</p>
+</section>
+
+
+<section class="wordle-panel" id="motMystere">
+<h2>🔤 Le Mot Mystère – French Wordle</h2>
+<p>Devine le mot français en six essais ! Chaque mot contient cinq lettres. Choisis ton niveau et teste ton vocabulaire.</p>
+<div class="wordle-controls">
+<label>Ton niveau
+<select id="wordleLevel"><option value="jc">Junior Cycle – A1/A2</option><option value="lc">Leaving Certificate – jusqu’à B1</option></select>
+</label>
+<button type="button" id="wordleNew">Nouveau mot</button>
+</div>
+<div class="wordle-legend"><span><i class="wordle-swatch" style="background:#65a879"></i>Bonne lettre, bonne place</span><span><i class="wordle-swatch" style="background:#e8bd4d"></i>Bonne lettre, mauvaise place</span><span><i class="wordle-swatch" style="background:#7b8290"></i>Lettre absente</span></div>
+<div class="wordle-board" id="wordleBoard" aria-label="Grille de six essais"></div>
+<div class="wordle-entry"><input id="wordleGuess" maxlength="5" autocomplete="off" autocapitalize="none" placeholder="5 lettres" aria-label="Ton mot de cinq lettres"><button type="button" id="wordleSubmit">Valider</button></div>
+<div class="wordle-keyboard" id="wordleKeyboard" aria-label="Clavier français"></div>
+<p class="wordle-message" id="wordleMessage" aria-live="polite">Bonne chance !</p>
+<p id="wordleHelp" class="muted" style="margin-bottom:0">Astuce : les accents ne sont pas nécessaires pour entrer ta réponse.</p>
 </section>
 
 <h2 class="section-title">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
@@ -246,4 +288,52 @@ function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.se
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function refresh(){list=filtered();fi=qi=si=score=0;window.ecoleOrder=null;flipped=false;showFlash();if(tab==='quiz')showQuiz();if(tab==='match')startMatch();if(tab==='spell')showSpell()}
 $('year').onchange=refresh;$('topic').onchange=refresh;$('verbLevel').onchange=()=>{qi=0;score=0;showQuiz()};$('verbDirection').onchange=()=>{qi=0;score=0;showQuiz()};refresh();
+
+/* Le Mot Mystère – vocabulaire contrôlé par niveau CECRL */
+(()=>{
+const banks={
+jc:['ARBRE','PLAGE','LIVRE','POMME','CHIEN','PORTE','TABLE','ECOLE','VILLE','ROUTE','REPAS','SPORT','HIVER','NEIGE','PLUIE','DANSE','PHOTO','JEUNE','GRAND','BELLE','PETIT','ROUGE','BLANC','JAUNE','FLEUR','FRERE','TANTE','ONCLE','MERE','PERE','AMIE','VOIT','NOIRE','LUNDI','MARDI','AVRIL','AOUT','JUIN','MAI','MIDI','NUITS','TRAIN','AVION','BATEAU','VACHE','LAPIN','TIGRE','CHEVAL','OISEAU','POULE'],
+lc:['CHOIX','ENVIE','SANTE','MONDE','LANGUE','SEJOUR','CALME','BRUIT','DOUTE','LIBRE','CAUSE','EFFET','DROIT','VIVRE','TENIR','OFFRE','PARTI','SUIVI','AIDER','AGIR','BUTER','DEBAT','VRAI','FAUTE','RISQUE','LIENS','IMAGE','AVIS','AVOIR','ETUDE','FUTUR','ESPOIR','CLIMAT','ECOLO','GENRE','MEDIA','PEINE','ENVIE','FIER','FORCE','HABIT','HUMAN']
+};
+const normWord=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/Œ/g,'OE').replace(/Æ/g,'AE').toUpperCase().replace(/[^A-Z]/g,'');
+let target='',attempt=0,finished=false,history=[],keyStates={};
+const board=$('wordleBoard'),input=$('wordleGuess'),message=$('wordleMessage'),keyboard=$('wordleKeyboard');
+function newGame(){
+const level=$('wordleLevel').value,bank=banks[level];
+target=bank[Math.floor(Math.random()*bank.length)];attempt=0;finished=false;history=[];keyStates={};
+input.value='';input.disabled=false;$('wordleSubmit').disabled=false;
+message.textContent='Bonne chance !';board.innerHTML='';keyboard.innerHTML='';
+for(let r=0;r<6;r++){const row=document.createElement('div');row.className='wordle-row';for(let c=0;c<5;c++){const cell=document.createElement('div');cell.className='wordle-cell';cell.id='wordle-'+r+'-'+c;row.appendChild(cell)}board.appendChild(row)}
+[['A','Z','E','R','T','Y','U','I','O','P'],['Q','S','D','F','G','H','J','K','L','M'],['EFFACER','W','X','C','V','B','N','ENTRER']].forEach(keys=>{
+const row=document.createElement('div');row.className='wordle-keyrow';
+keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='wordle-key';b.textContent=k;b.dataset.key=k;b.onclick=()=>{if(k==='ENTRER')submit();else if(k==='EFFACER')input.value=input.value.slice(0,-1);else addLetter(k)};row.appendChild(b)});keyboard.appendChild(row)
+});
+}
+function addLetter(k){if(finished)return;const v=normWord(input.value);if(v.length<5)input.value=v+k}
+function evaluate(guess){
+const result=Array(5).fill('absent'),remaining=target.split('');
+for(let i=0;i<5;i++){if(guess[i]===target[i]){result[i]='correct';remaining[i]=null}}
+for(let i=0;i<5;i++){if(result[i]!=='correct'){const j=remaining.indexOf(guess[i]);if(j!==-1){result[i]='present';remaining[j]=null}}}
+return result
+}
+function submit(){
+if(finished)return;const guess=normWord(input.value);
+if(guess.length!==5){message.textContent='Entre un mot de cinq lettres.';return}
+const result=evaluate(guess);history.push({guess,result});
+for(let i=0;i<5;i++){$('wordle-'+attempt+'-'+i).textContent=guess[i];$('wordle-'+attempt+'-'+i).classList.add(result[i]);}
+result.forEach((state,i)=>{const letter=guess[i],old=keyStates[letter];if(state==='correct'||(state==='present'&&old!=='correct')||(!old&&state==='absent'))keyStates[letter]=state});
+keyboard.querySelectorAll('button[data-key]').forEach(b=>{if(keyStates[b.dataset.key])b.classList.add(keyStates[b.dataset.key])});
+attempt++;input.value='';
+if(guess===target){finished=true;message.textContent='Bravo ! Tu as trouvé le mot ! 🎉';}
+else if(attempt===6){finished=true;message.textContent='Bien essayé ! Le mot était : '+target+'.';}
+else message.textContent='Pas encore ! Il te reste '+(6-attempt)+' essai(s).';
+if(finished){input.disabled=true;$('wordleSubmit').disabled=true}
+}
+$('wordleNew').addEventListener('click',newGame);
+$('wordleLevel').addEventListener('change',newGame);
+$('wordleSubmit').addEventListener('click',submit);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')submit();else if(e.key==='Backspace'){}else if(/^[a-zA-ZÀ-ÿ]$/.test(e.key)){e.preventDefault();addLetter(e.key)}});
+newGame();
+})();
+
 </script></body></html>
