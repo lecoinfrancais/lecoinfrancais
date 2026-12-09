@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lecoinfrancais.github.io/lecoinfrancais/sitemap.xml
