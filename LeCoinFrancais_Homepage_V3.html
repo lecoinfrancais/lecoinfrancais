@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀🇫🇷 Le Coin Français avec Mme Bourke</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#FFF8E8;color:#233}
+.header{background:linear-gradient(135deg,#4361EE,#7B2CBF,#FF6B6B);color:white;text-align:center;padding:50px 20px 90px;border-radius:0 0 50px 50px;position:relative;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.header:after{content:'';position:absolute;left:0;right:0;bottom:-25px;height:50px;background:#FFF8E8;border-radius:50% 50% 0 0/100% 100% 0 0}
+.container{max-width:1200px;margin:auto;padding:40px 20px}
+.hero{font-size:clamp(2rem,5vw,4rem);font-weight:bold}
+.subtitle{font-size:1.4rem}
+.emoji{font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:25px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.checkin{background:#95D5B2;border-radius:25px;padding:20px;margin-bottom:25px}
+button{background:#4361EE;color:#fff;border:none;padding:12px 18px;border-radius:12px}
+select{padding:10px;border-radius:10px;width:100%;margin:8px 0}
+#result{font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="hero">🚀🇫🇷 Le Coin Français 🇫🇷🚀</div>
+<h2>avec Mme Bourke</h2>
+<div class="emoji">🇫🇷 🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div>
+<h2 id="greeting">Salut tout le monde !</h2>
+<p class="subtitle">🚀 Ton aventure française commence ici !</p>
+</div>
+<div class="container">
+<div class="checkin">
+<h2>🌤️ Check-In Quotidien</h2>
+<p><strong>Quelle est la date aujourd'hui ?</strong></p>
+<select><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option></select>
+<select><option>décembre</option><option>janvier</option><option>février</option></select>
+<select><option>2026</option></select>
+<p><strong>Quel temps fait-il ?</strong></p>
+<select><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il est couvert</option><option>🌤️ Il y a des éclaircies</option></select>
+<button onclick="done()">Valider</button>
+<div id="result"></div>
+</div>
+<div class="grid">
+<div class="card"><h3>🎵 Musique Française</h3><p>Découvre Angèle, Stromae, Indila et plus.</p></div>
+<div class="card"><h3>🎬 Séries Françaises</h3><p>Lupin, Extra French et d'autres recommandations.</p></div>
+<div class="card"><h3>📚 Révision</h3><p>Junior Cycle & Leaving Cert.</p></div>
+<div class="card"><h3>🏆 Défis & Badges</h3><p>Gagne des badges et des points.</p></div>
+<div class="card"><h3>⭐ Mot du Jour</h3><p><b>Formidable</b> = amazing.</p></div>
+<div class="card"><h3>♿ Accessibilité</h3><p>Texte, couleurs et lecture adaptées.</p></div>
+</div>
+</div>
+<script>
+const greetings=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !','Ça va ?'];
+document.getElementById('greeting').textContent=greetings[Math.floor(Math.random()*greetings.length)];
+function done(){document.getElementById('result').innerHTML='🎉 Bravo ! +10 points ⭐';}
+</script>
+</body></html>
