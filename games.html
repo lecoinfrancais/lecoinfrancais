@@ -302,7 +302,7 @@ body.large-text{font-size:20px}
 <button type="button" id="sentenceCheck">Vérifier</button><button type="button" id="sentenceUndo">↶ Annuler</button><button type="button" id="sentenceClear">Effacer</button><button type="button" id="sentenceHint">💡 Indice</button><button type="button" id="sentenceNext">Phrase suivante →</button>
 </div>
 <div id="sentenceTiles" class="sentence-tiles"></div>
-<p id="sentenceFeedback" aria-live="polite">Bonne chance !</p><p><strong>Score :</strong> <span id="sentenceScore">0 / 0</span></p>
+<p id="sentenceFeedback" aria-live="polite">Bonne chance !</p><p><strong>Questions du jour :</strong> <span id="sentenceDailyCount">1 / 10</span> &nbsp; | &nbsp; <strong>Score :</strong> <span id="sentenceScore">0 / 0</span></p>
 </section>
 <section class="panel verb-challenge" id="defiVerbes">
 <h2>⚡ Le Défi des verbes – Verb Challenge</h2>
@@ -680,23 +680,133 @@ newGame();
 })();
 
 
-/* Sentence Builder */
-(()=>{const $=id=>document.getElementById(id);const data={
-junior:[['I play football with my friends.','Je joue au football avec mes amis.','Start with Je joue…'],['My sister is tall and funny.','Ma sœur est grande et drôle.','My sister = Ma sœur'],['We went to the beach yesterday.','Nous sommes allés à la plage hier.','Yesterday = hier'],['I would like an ice cream, please.','Je voudrais une glace, s’il vous plaît.','I would like = Je voudrais'],['There are four people in my family.','Il y a quatre personnes dans ma famille.','There are = Il y a'],['Tomorrow I am going to visit my grandmother.','Demain, je vais rendre visite à ma grand-mère.','Tomorrow = demain']],
-leaving:[['Although it was raining, we decided to go out.','Bien qu’il pleuve, nous avons décidé de sortir.','Although = bien que; notice pleuve.'],['If I had more time, I would travel around France.','Si j’avais plus de temps, je voyagerais en France.','Si + imperfect, then conditional.'],['Social media can have a negative impact on young people.','Les réseaux sociaux peuvent avoir un impact négatif sur les jeunes.','Social media = les réseaux sociaux'],['It is important that everyone protects the environment.','Il est important que tout le monde protège l’environnement.','It is important that = il est important que'],['I have been learning French for five years.','J’apprends le français depuis cinq ans.','Use present tense with depuis.'],['Despite the difficulties, she never gives up.','Malgré les difficultés, elle n’abandonne jamais.','Despite = malgré'] ]};
-let level='junior',idx=0,chosen=[],tiles=[],score=0,tries=0;
-const norm=s=>s.toLocaleLowerCase('fr').replace(/[’‘]/g,"'").replace(/[.!?;:,]/g,'').replace(/\s+/g,' ').trim();
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function draw(){const item=data[level][idx];$('sentenceEnglish').textContent=item[0];$('sentenceAnswer').replaceChildren();if(!chosen.length){let s=document.createElement('span');s.className='sentence-placeholder';s.textContent='Clique sur les mots ci-dessous…';$('sentenceAnswer').append(s);}chosen.forEach((w,i)=>{let b=document.createElement('button');b.type='button';b.className='sentence-word';b.textContent=w;b.onclick=()=>{tiles.push(w);chosen.splice(i,1);draw();};$('sentenceAnswer').append(b);});$('sentenceTiles').replaceChildren();tiles.forEach((w,i)=>{let b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{chosen.push(w);tiles.splice(i,1);draw();};$('sentenceTiles').append(b);});}
-function load(){chosen=[];tiles=shuffle(data[level][idx][1].match(/[^\s]+/g));draw();$('sentenceFeedback').textContent='Remets les mots dans le bon ordre.';}
-$('sentenceLevel').onchange=e=>{level=e.target.value;idx=0;score=0;tries=0;$('sentenceScore').textContent='0 / 0';load();};
-$('sentenceCheck').onclick=()=>{if(!chosen.length)return;$('sentenceFeedback').textContent=norm(chosen.join(' '))===norm(data[level][idx][1])?'Bravo ! C’est correct ! 🎉':'Pas tout à fait. Essaie encore !';if(norm(chosen.join(' '))===norm(data[level][idx][1])){score++;tries++;$('sentenceScore').textContent=score+' / '+tries;}else{tries++;$('sentenceScore').textContent=score+' / '+tries;}};
-$('sentenceUndo').onclick=()=>{if(chosen.length){tiles.push(chosen.pop());draw();}};
-$('sentenceClear').onclick=()=>{tiles=tiles.concat(chosen);chosen=[];draw();};
-$('sentenceHint').onclick=()=>{$('sentenceFeedback').textContent='💡 '+data[level][idx][2];};
-$('sentenceNext').onclick=()=>{idx=(idx+1)%data[level].length;load();};load();})();
-
-/* Timed verb challenge with explanations */
+/* Sentence Builder: 50 sentences per level, 10 available each day */
+(()=>{const $=id=>document.getElementById(id);
+const banks={
+junior:[
+['I live in Galway.','J’habite à Galway.','Remember: habiter = to live.'],
+['I am fifteen years old.','J’ai quinze ans.','In French, age uses avoir, not être.'],
+['I have one brother and two sisters.','J’ai un frère et deux sœurs.','Use un for masculine and une for feminine.'],
+['My mother is kind and funny.','Ma mère est gentille et drôle.','Adjectives agree with the person described.'],
+['I have brown eyes and long hair.','J’ai les yeux marron et les cheveux longs.','Use avoir for hair and eye descriptions.'],
+['I am quite tall and sporty.','Je suis assez grand(e) et sportif/sportive.','Use être to describe yourself.'],
+['I like listening to music.','J’aime écouter de la musique.','After aimer, use the infinitive.'],
+['I play football on Saturdays.','Je joue au football le samedi.','Use jouer à for sports.'],
+['In my free time, I watch television.','Pendant mon temps libre, je regarde la télévision.','Pendant mon temps libre = in my free time.'],
+['My favourite subject is French.','Ma matière préférée est le français.','Matière is feminine.'],
+['I go to school by bus.','Je vais à l’école en bus.','Use en with many forms of transport.'],
+['There are twenty students in my class.','Il y a vingt élèves dans ma classe.','Il y a means there is / there are.'],
+['My school is big and modern.','Mon collège est grand et moderne.','Collège means secondary school in France.'],
+['I study French, English and history.','J’étudie le français, l’anglais et l’histoire.','Languages usually take le after étudier.'],
+['At break, I chat with my friends.','À la récréation, je bavarde avec mes amis.','Avec means with.'],
+['For breakfast, I eat toast.','Au petit-déjeuner, je mange des tartines.','Au petit-déjeuner = for breakfast.'],
+['I drink water every day.','Je bois de l’eau tous les jours.','Boire: je bois.'],
+['I would like a cheese sandwich, please.','Je voudrais un sandwich au fromage, s’il vous plaît.','Je voudrais is a polite way to ask.'],
+['The café is next to the cinema.','Le café est à côté du cinéma.','À côté de = next to.'],
+['My house has a garden.','Ma maison a un jardin.','Maison is feminine; jardin is masculine.'],
+['In my bedroom, there is a desk.','Dans ma chambre, il y a un bureau.','Dans means in.'],
+['I tidy my bedroom every Saturday.','Je range ma chambre tous les samedis.','Ranger = to tidy.'],
+['I get up at seven o’clock.','Je me lève à sept heures.','Se lever is a reflexive verb.'],
+['I have breakfast with my family.','Je prends le petit-déjeuner avec ma famille.','Prendre le petit-déjeuner = to have breakfast.'],
+['Today, it is sunny and warm.','Aujourd’hui, il fait beau et chaud.','Use il fait for weather.'],
+['In winter, it often rains.','En hiver, il pleut souvent.','Il pleut = it rains.'],
+['Yesterday, I played tennis.','Hier, j’ai joué au tennis.','Use avoir + past participle for this passé composé verb.'],
+['Last weekend, we visited Dublin.','Le week-end dernier, nous avons visité Dublin.','Le week-end dernier = last weekend.'],
+['Tomorrow, I am going to the cinema.','Demain, je vais au cinéma.','Use aller + place with à / au.'],
+['Next summer, I am going to France.','L’été prochain, je vais aller en France.','L’été prochain = next summer.'],
+['I prefer the seaside because I love swimming.','Je préfère la mer parce que j’adore nager.','Parce que = because.'],
+['On holiday, I go swimming every day.','En vacances, je vais nager tous les jours.','En vacances = on holiday.'],
+['We stayed in a lovely hotel.','Nous avons séjourné dans un bel hôtel.','Séjourner = to stay.'],
+['I bought a blue T-shirt.','J’ai acheté un tee-shirt bleu.','In passé composé, acheter uses avoir.'],
+['The shops are opposite the station.','Les magasins sont en face de la gare.','En face de = opposite.'],
+['I would like to go out with my friends.','Je voudrais sortir avec mes amis.','Sortir = to go out.'],
+['My favourite film is very interesting.','Mon film préféré est très intéressant.','Très = very.'],
+['I think that sport is important.','Je pense que le sport est important.','Je pense que = I think that.'],
+['I do not like getting up early.','Je n’aime pas me lever tôt.','Ne… pas surrounds the conjugated verb.'],
+['There is a swimming pool near my house.','Il y a une piscine près de chez moi.','Près de chez moi = near my house.'],
+['I help my parents at home.','J’aide mes parents à la maison.','Aider quelqu’un = to help someone.'],
+['My friends are very nice.','Mes amis sont très sympas.','Mes is the plural possessive adjective.'],
+['We eat dinner at half past six.','Nous dînons à six heures et demie.','Et demie = half past.'],
+['I do my homework after school.','Je fais mes devoirs après l’école.','Faire ses devoirs = to do homework.'],
+['I would like to visit Paris one day.','Je voudrais visiter Paris un jour.','Un jour = one day.'],
+['My town has a sports centre.','Ma ville a un centre sportif.','Ville is feminine.'],
+['I go shopping with my sister.','Je fais du shopping avec ma sœur.','Faire du shopping = to go shopping.'],
+['I am going to spend a week in France.','Je vais passer une semaine en France.','Passer une semaine = to spend a week.'],
+['I had a great weekend.','J’ai passé un très bon week-end.','J’ai passé is the passé composé of passer.'],
+['I want to learn more French.','Je veux apprendre davantage de français.','Après vouloir, use the infinitive.']
+],
+leaving:[
+['Although social media is useful, it can be dangerous.','Bien que les réseaux sociaux soient utiles, ils peuvent être dangereux.','Bien que is followed by the subjunctive.'],
+['If I had more time, I would travel around France.','Si j’avais plus de temps, je voyagerais en France.','Si + imparfait, then conditionnel.'],
+['It is essential that young people protect the environment.','Il est essentiel que les jeunes protègent l’environnement.','Il est essentiel que takes the subjunctive.'],
+['I have been studying French for six years.','J’étudie le français depuis six ans.','Use the present tense with depuis for an action continuing now.'],
+['Despite the high cost of living, many people enjoy city life.','Malgré le coût de la vie élevé, beaucoup de gens apprécient la vie en ville.','Malgré is followed by a noun.'],
+['The government should invest more in public transport.','Le gouvernement devrait investir davantage dans les transports en commun.','Devrait is the conditional of devoir.'],
+['Young people are increasingly concerned about climate change.','Les jeunes sont de plus en plus préoccupés par le changement climatique.','De plus en plus = increasingly.'],
+['I believe that everyone has a responsibility to recycle.','Je crois que tout le monde a la responsabilité de recycler.','Avoir la responsabilité de = to have a responsibility to.'],
+['If I were the Minister for Education, I would reduce class sizes.','Si j’étais ministre de l’Éducation, je réduirais la taille des classes.','Si + imparfait, then conditionnel.'],
+['It is important to find a balance between work and leisure.','Il est important de trouver un équilibre entre le travail et les loisirs.','Trouver un équilibre = to find a balance.'],
+['The main advantage is that it saves time.','Le principal avantage, c’est que cela fait gagner du temps.','Faire gagner du temps = to save time.'],
+['One of the biggest disadvantages is the lack of privacy.','L’un des plus grands inconvénients est le manque d’intimité.','Le manque de = the lack of.'],
+['I would recommend this film because it is moving.','Je recommanderais ce film parce qu’il est émouvant.','Recommanderais is the conditional.'],
+['Although the problem is serious, solutions do exist.','Bien que le problème soit grave, il existe des solutions.','Bien que is followed by the subjunctive.'],
+['The number of people working from home has increased.','Le nombre de personnes qui travaillent à domicile a augmenté.','À domicile = from home.'],
+['Technology has transformed the way we communicate.','La technologie a transformé notre façon de communiquer.','A transformé is passé composé.'],
+['Many teenagers spend too much time on their phones.','Beaucoup d’adolescents passent trop de temps sur leur téléphone.','Passer du temps = to spend time.'],
+['It is necessary to raise awareness of mental health.','Il est nécessaire de sensibiliser le public à la santé mentale.','Sensibiliser à = to raise awareness of.'],
+['I was surprised by how welcoming the local people were.','J’ai été surpris(e) par l’accueil chaleureux des habitants.','J’ai été is the passé composé of être.'],
+['The experience taught me to be more independent.','Cette expérience m’a appris à être plus indépendant(e).','Apprendre à faire quelque chose = to learn to do something.'],
+['I would like to pursue a career in teaching.','J’aimerais faire carrière dans l’enseignement.','J’aimerais is the conditional of aimer.'],
+['After finishing my studies, I hope to work abroad.','Après avoir terminé mes études, j’espère travailler à l’étranger.','Après avoir + past participle.'],
+['If I could change one thing, I would improve the health service.','Si je pouvais changer une chose, j’améliorerais le service de santé.','Si + imparfait, then conditionnel.'],
+['The cost of accommodation makes it difficult for students.','Le coût du logement rend la situation difficile pour les étudiants.','Rendre quelque chose difficile = to make something difficult.'],
+['It is often said that travelling broadens the mind.','On dit souvent que voyager ouvre l’esprit.','On dit souvent que = it is often said that.'],
+['I had never seen such a beautiful landscape.','Je n’avais jamais vu un paysage aussi beau.','Plus-que-parfait: avais + past participle.'],
+['The film deals with themes that are relevant today.','Le film aborde des thèmes qui sont pertinents aujourd’hui.','Aborder un thème = to deal with a theme.'],
+['The main character struggles to find his place in society.','Le personnage principal a du mal à trouver sa place dans la société.','Avoir du mal à = to struggle to.'],
+['What impressed me most was the quality of the acting.','Ce qui m’a le plus impressionné(e), c’était la qualité du jeu des acteurs.','Ce qui… c’est / c’était = what… is / was.'],
+['In my opinion, governments must take action immediately.','À mon avis, les gouvernements doivent agir immédiatement.','À mon avis = in my opinion.'],
+['Unless we act now, the situation will get worse.','À moins que nous n’agissions maintenant, la situation empirera.','À moins que takes the subjunctive.'],
+['The aim of this campaign is to encourage recycling.','Le but de cette campagne est d’encourager le recyclage.','Le but de = the aim of.'],
+['I regret not having taken more opportunities to speak French.','Je regrette de ne pas avoir saisi davantage d’occasions de parler français.','Regretter de + infinitive; ne pas avoir + past participle.'],
+['Although I was nervous, I managed to give the presentation.','Bien que j’aie été nerveux/nerveuse, j’ai réussi à faire la présentation.','Bien que takes the subjunctive; réussir à = to manage to.'],
+['The more we learn, the better we understand other cultures.','Plus nous apprenons, mieux nous comprenons les autres cultures.','Plus… mieux… = the more… the better…'],
+['It is thanks to volunteers that the event was a success.','C’est grâce aux bénévoles que l’événement a été un succès.','Grâce à = thanks to.'],
+['I would have liked to take part in the exchange programme.','J’aurais aimé participer au programme d’échange.','Conditional past: aurais + past participle.'],
+['The issue should not be ignored by society.','Ce problème ne devrait pas être ignoré par la société.','Passive infinitive: être ignoré.'],
+['Having grown up in a small town, I appreciate rural life.','Ayant grandi dans une petite ville, j’apprécie la vie à la campagne.','Ayant + past participle = having done.'],
+['It is becoming more difficult for young people to find affordable housing.','Il devient de plus en plus difficile pour les jeunes de trouver un logement abordable.','De plus en plus difficile = increasingly difficult.'],
+['I was delighted to discover how much the town had changed.','J’étais ravi(e) de découvrir à quel point la ville avait changé.','Plus-que-parfait: avait changé.'],
+['The article highlights the importance of protecting biodiversity.','L’article souligne l’importance de protéger la biodiversité.','Souligner = to highlight.'],
+['Even though the journey was long, it was worth it.','Même si le voyage était long, cela en valait la peine.','En valoir la peine = to be worth it.'],
+['We need to reduce the amount of waste that we produce.','Nous devons réduire la quantité de déchets que nous produisons.','La quantité de = the amount of.'],
+['Had I known about the delay, I would have left earlier.','Si j’avais su qu’il y aurait du retard, je serais parti(e) plus tôt.','Si + plus-que-parfait, then conditionnel passé.'],
+['The measures introduced last year have had a positive effect.','Les mesures mises en place l’année dernière ont eu un effet positif.','Mettre en place = to introduce / implement.'],
+['It is vital that the authorities listen to local residents.','Il est essentiel que les autorités écoutent les habitants du quartier.','Il est essentiel que takes the subjunctive.'],
+['Rather than complaining, we should look for practical solutions.','Au lieu de nous plaindre, nous devrions chercher des solutions pratiques.','Au lieu de = rather than / instead of.'],
+['This issue affects not only individuals but society as a whole.','Ce problème touche non seulement les individus, mais la société dans son ensemble.','Non seulement… mais… = not only… but…'],
+['I am convinced that learning languages opens doors.','Je suis convaincu(e) que l’apprentissage des langues ouvre des portes.','Ouvrir des portes = to open doors (idiom).']
+]};
+const DAILY_LIMIT=10,day=new Date().toLocaleDateString('en-CA');
+let level='junior',daily=[],dailyIndex=0,chosen=[],tiles=[],score=0,tries=0;
+const norm=s=>s.toLocaleLowerCase('fr').replace(/[’‘]/g,"'").replace(/[.!?;:,]/g,'').replace(/\\s+/g,' ').trim();
+const seedOrder=(arr,seed)=>{let x=seed>>>0;const out=arr.slice();for(let i=out.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;const j=x%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;};
+const storageKey=()=> 'lcf-sentence-progress-'+day+'-'+level;
+function save(){try{localStorage.setItem(storageKey(),JSON.stringify({dailyIndex,score,tries}));}catch(e){}}
+function loadProgress(){try{const p=JSON.parse(localStorage.getItem(storageKey())||'{}');dailyIndex=Math.min(DAILY_LIMIT,Math.max(0,Number(p.dailyIndex)||0));score=Math.max(0,Number(p.score)||0);tries=Math.max(0,Number(p.tries)||0);}catch(e){dailyIndex=0;score=0;tries=0;}}
+function updateScore(){$('sentenceScore').textContent=score+' / '+tries;const count=$('sentenceDailyCount');if(count)count.textContent=Math.min(dailyIndex+1,DAILY_LIMIT)+' / '+DAILY_LIMIT;}
+function finishDay(){chosen=[];tiles=[];$('sentenceEnglish').textContent='Bravo ! Tu as terminé les 10 phrases du jour.';$('sentenceAnswer').replaceChildren();$('sentenceTiles').replaceChildren();$('sentenceFeedback').textContent='Reviens demain pour découvrir 10 nouvelles phrases !';$('sentenceDailyCount').textContent='10 / 10';}
+function draw(){if(dailyIndex>=DAILY_LIMIT){finishDay();return;}const item=daily[dailyIndex];$('sentenceEnglish').textContent=item[0];$('sentenceAnswer').replaceChildren();if(!chosen.length){const s=document.createElement('span');s.className='sentence-placeholder';s.textContent='Clique sur les mots ci-dessous…';$('sentenceAnswer').append(s);}chosen.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='sentence-word';b.textContent=w;b.onclick=()=>{tiles.push(w);chosen.splice(i,1);draw();};$('sentenceAnswer').append(b);});$('sentenceTiles').replaceChildren();tiles.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{chosen.push(w);tiles.splice(i,1);draw();};$('sentenceTiles').append(b);});}
+function loadQuestion(){chosen=[];if(dailyIndex>=DAILY_LIMIT){finishDay();return;}tiles=shuffleWords(daily[dailyIndex][1].match(/[^\\s]+/g));draw();$('sentenceFeedback').textContent='Remets les mots dans le bon ordre.';updateScore();save();}
+function shuffleWords(a){return seedOrder(a,Math.floor(Math.random()*4294967295));}
+function setup(){const levelSeed=(day+'-'+level).split('').reduce((h,ch)=>((h*31)+ch.charCodeAt(0))>>>0,7);daily=seedOrder(banks[level].map((item,i)=>({item,original:i})),levelSeed).slice(0,DAILY_LIMIT).map(x=>x.item);loadProgress();loadQuestion();}
+$('sentenceLevel').onchange=e=>{level=e.target.value;setup();};
+$('sentenceCheck').onclick=()=>{if(!chosen.length||dailyIndex>=DAILY_LIMIT)return;tries++;if(norm(chosen.join(' '))===norm(daily[dailyIndex][1])){score++;$('sentenceFeedback').textContent='Bravo ! C’est correct ! 🎉 Tu peux passer à la phrase suivante.';}else{$('sentenceFeedback').textContent='Pas tout à fait. Vérifie l’ordre des mots et réessaie. 💡 '+daily[dailyIndex][2];}updateScore();save();};
+$('sentenceUndo').onclick=()=>{if(chosen.length&&dailyIndex<DAILY_LIMIT){tiles.push(chosen.pop());draw();}};
+$('sentenceClear').onclick=()=>{if(dailyIndex<DAILY_LIMIT){tiles=tiles.concat(chosen);chosen=[];draw();}};
+$('sentenceHint').onclick=()=>{if(dailyIndex<DAILY_LIMIT)$('sentenceFeedback').textContent='💡 '+daily[dailyIndex][2];};
+$('sentenceNext').onclick=()=>{if(dailyIndex>=DAILY_LIMIT)return;if(norm(chosen.join(' '))!==norm(daily[dailyIndex][1])){$('sentenceFeedback').textContent='Essaie de construire la phrase correctement avant de passer à la suivante.';return;}dailyIndex++;save();loadQuestion();};
+setup();})();/* Timed verb challenge with explanations */
 (()=>{const $=id=>document.getElementById(id);const questions={
 junior:[
 {q:'Je ___ français. (parler)',a:'parle',o:['parles','parle','parlons'],why:{parles:'« Parles » va avec tu. Avec je, un verbe régulier en -ER prend la terminaison -e.',parlons:'« Parlons » va avec nous. Avec je, un verbe régulier en -ER prend la terminaison -e.'}},
