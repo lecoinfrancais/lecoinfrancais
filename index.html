@@ -139,6 +139,49 @@ p{margin-top:7px;margin-bottom:10px}
 #movementBreak{scroll-margin-top:82px}
 @media(max-width:520px){.movement-panel{padding:14px}.movement-card{padding:14px}.movement-card h3{font-size:1.4rem}}
 
+
+/* Visual refresh only — preserve all existing wording, sections and activities */
+:root{--ink:#283044;--plum:#49356f;--lav:#eee9fa;--coral:#d9877c;--paper:#fbf8f2;--line:#eee8df}
+body{background:var(--paper);color:var(--ink);font-family:'Trebuchet MS',Arial,sans-serif}
+header{position:relative;overflow:hidden;text-align:left;padding:34px max(24px,calc((100vw - 1120px)/2)) 42px;border-radius:0 0 30px 30px;background:linear-gradient(112deg,#3d315e 0%,#59477d 58%,#8c668b 100%)}
+header:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff35;border-radius:50%;right:8%;top:-175px;box-shadow:0 0 0 26px #ffffff0b,0 0 0 54px #ffffff09}
+header h1{font-size:clamp(2rem,4.4vw,3.35rem);letter-spacing:-.035em;text-shadow:none}
+header .site-subtitle{font-size:1.15rem;letter-spacing:.13em;text-transform:uppercase;opacity:.9;margin:2px 0 10px}
+header>div{position:absolute;right:max(24px,calc((100vw - 1120px)/2));top:43px;font-size:1.35rem!important;letter-spacing:8px;opacity:.9}
+header p{font-size:1rem;margin:5px 0;opacity:.94}
+.site-nav{background:#fffdfa;border-bottom:1px solid var(--line);box-shadow:0 4px 18px #3a2c5010;padding:9px 14px}
+.nav-links a{color:#55466e;font-size:.94rem;border-radius:999px;padding:8px 13px}
+.nav-links a:hover,.nav-links a:focus-visible{background:#f0ebf8;outline:0}
+.nav-toggle{background:#f0ebf8;color:var(--plum)}
+main{max-width:1120px;padding:30px 22px 56px}
+.panel,.checkin,.card,.wordle-panel{border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 24px #4436530a;background:#fffefa}
+.panel,.checkin{padding:22px}
+h2{color:var(--plum);font-family:'Fredoka','Trebuchet MS',sans-serif;letter-spacing:-.02em}
+.section-title{font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--plum);margin:38px 0 10px}
+button{border-radius:999px;background:var(--plum);padding:11px 18px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px #49356f25}
+button.secondary{background:#f0ebf8;color:var(--plum)}
+input,select{border-color:#e4ddea;background:#fffefa}
+.checkin{background:#f1f7f1;border-left:5px solid #8bb99b}
+.checkin h2{color:#47765c}
+main>section[aria-labelledby="intro-title"]{background:linear-gradient(115deg,#fffefa 0%,#fffefa 70%,#f5eef7 100%);border:1px solid #eee6dc;border-radius:26px;padding:28px 32px;box-shadow:0 10px 28px #4436530a}
+main>section[aria-labelledby="intro-title"] h2{font-size:clamp(1.45rem,3vw,2rem)}
+.daily-feature-layout>.panel{background:#fffefa}
+#motMystere{border:1px solid #e8e0f0;border-top:5px solid #9b87c8}
+#presseFrancophone{border-top:5px solid #e5bf68}
+#cinema{border-top:5px solid #d98b91}
+#expressionDuJour{border-top:5px solid #d98b91!important}
+#dailyWordCard{border-top:5px solid #e5bf68}
+.movement-panel{background:#eff5fb;border:1px solid #dbe7f2;border-left:5px solid #8bb6d7;box-shadow:none}
+.movement-card{border:1px solid #e1eaf2;box-shadow:0 5px 18px #365b7b0b}
+.movement-kicker{background:#dcebf6;color:#426b8a}
+.movement-heading h2,.movement-card h3{color:#426b8a}
+.wordle-panel{border-top:5px solid #9b87c8}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #44365312}
+@media(max-width:680px){header{text-align:center;padding:26px 18px 30px}header>div{position:static;margin:10px auto 4px}header:after{right:-150px}main{padding:18px 13px 38px}main>section[aria-labelledby="intro-title"]{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head>
 <body id="top">
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
