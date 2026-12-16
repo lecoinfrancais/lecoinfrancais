@@ -229,8 +229,8 @@ body.large-text{font-size:20px}
 <p>Les activités accompagnent les élèves du <strong>Junior Cycle</strong> et du <strong>Leaving Certificate</strong> en Irlande, avec des ressources pour pratiquer le français à ton rythme.</p>
 </section>
 <section class="checkin"><h2>🌤️ Check-in quotidien</h2><p><strong>Quelle est la date aujourd'hui ?</strong></p><div class="filters">
-<label>Le jour<select id="day"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
-<label>La date<select id="date"></select></label><label>Le mois<select id="month"><option>janvier</option><option>février</option><option>mars</option><option>avril</option><option>mai</option><option>juin</option><option>juillet</option><option>août</option><option>septembre</option><option>octobre</option><option>novembre</option><option>décembre</option></select></label></div>
+<label>Le jour<select id="day"><option value="" selected disabled>Choisis le jour</option><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
+<label>La date<select id="date"></select></label><label>Le mois<select id="month"><option value="" selected disabled>Choisis le mois</option><option>janvier</option><option>février</option><option>mars</option><option>avril</option><option>mai</option><option>juin</option><option>juillet</option><option>août</option><option>septembre</option><option>octobre</option><option>novembre</option><option>décembre</option></select></label></div>
 <p><strong>Quel temps fait-il ?</strong></p><select id="weather"><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il fait gris</option></select>
 <div class="panel" style="margin-top:18px;margin-bottom:12px"><h3>😊 Comment es-tu ?</h3><p>Choisis un adjectif pour décrire ta personnalité.</p><div class="filters"><label>Je suis…<select id="personality"><option value="sympa">sympa – nice</option><option value="timide">timide – shy</option><option value="sensible">sensible – sensitive</option><option value="drôle">drôle – funny</option><option value="bavard(e)">bavard(e) – chatty</option><option value="content(e)">content(e) – happy</option><option value="strict(e)">strict(e) – strict</option><option value="intelligent(e)">intelligent(e) – clever</option><option value="souriant(e)">souriant(e) – smiley</option><option value="amusant(e)">amusant(e) – amusing</option><option value="amical(e)">amical(e) – friendly</option><option value="obstiné(e)">obstiné(e) – stubborn</option><option value="maladroit(e)">maladroit(e) – clumsy</option><option value="égoïste">égoïste – selfish</option></select></label></div><p><strong>Ta phrase :</strong> <span id="personalitySentence" aria-live="polite">Je suis sympa.</span></p><p class="muted" style="margin-bottom:0">Tu peux choisir un autre adjectif pour changer ta phrase.</p></div>
 <button id="checkinBtn">Valider</button><p id="checkinResult" aria-live="polite"></p></section>
@@ -406,16 +406,14 @@ $('idiomListen').onclick=()=>speakFrench(idiomToday[0],0.82);
 $('idiomListenSlow').onclick=()=>speakFrench(idiomToday[0],0.58);
 
 $('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
-for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
+$('date').innerHTML='<option value="" selected disabled>Choisis la date</option>';for(let i=1;i<=31;i++){let o=document.createElement('option');o.value=String(i);o.textContent=i;$('date').append(o)}
 const frenchDays=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const frenchMonths=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const today=new Date();
-$('day').value=frenchDays[today.getDay()];
-$('date').value=String(today.getDate());
-$('month').value=frenchMonths[today.getMonth()];
 $('personality').onchange=()=> $('personalitySentence').textContent='Je suis '+$('personality').value+'.';
 $('checkinBtn').onclick=()=>{
+ const today=new Date();
  const chosenDay=$('day').value,chosenDate=Number($('date').value),chosenMonth=$('month').value;
+ if(!chosenDay||!$('date').value||!chosenMonth){$('checkinResult').textContent='⚠️ Choisis le jour, la date et le mois avant de valider.';$('checkinResult').style.color='#9b1c1c';return;}
  const isToday=chosenDay===frenchDays[today.getDay()]&&chosenDate===today.getDate()&&chosenMonth===frenchMonths[today.getMonth()];
  if(!isToday){$('checkinResult').textContent='❌ Ce n’est pas la date d’aujourd’hui. Vérifie le jour, la date et le mois, puis réessaie !';$('checkinResult').style.color='#9b1c1c';return;}
  $('checkinResult').textContent='🎉 Bravo ! La date est correcte. +10 points ⭐';$('checkinResult').style.color='#14532d';
