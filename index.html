@@ -113,6 +113,32 @@ p{margin-top:7px;margin-bottom:10px}
 .resource-layout>.panel{margin-bottom:22px}
 @media(max-width:680px){main{padding:16px 13px 36px}.daily-feature-layout{grid-template-columns:1fr}.daily-feature-layout>.panel{margin:0}}
 
+
+/* Distinct colour accents for the main learning areas */
+#vocabulaire{color:#176b58}
+#motMystere{border-top:7px solid #6c63c7}
+#presseFrancophone{border-top:7px solid #e0a12f}
+#cinema{border-top:7px solid #e56c78}
+#expressionDuJour{border-top:7px solid #ed8ba7}
+#dailyWordCard{border-top:7px solid #e6bd4b}
+.checkin{border-left:7px solid #269b88}
+.movement-panel{background:#f0f7ff;border:1px solid #cfe0f5;border-left:7px solid #4386c6;border-radius:18px;padding:20px;margin:22px 0;box-shadow:0 2px 9px #2530470d}
+.movement-heading{text-align:center;max-width:760px;margin:0 auto 16px}
+.movement-heading h2{color:#245b91;margin:5px 0}
+.movement-kicker{display:inline-block;background:#dcecff;color:#245b91;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.88rem}
+.movement-card{background:white;border:1px solid #dce7f3;border-radius:15px;padding:18px;max-width:780px;margin:0 auto;text-align:center}
+.movement-meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.movement-meta span{background:#edf4fb;color:#315b80;padding:5px 10px;border-radius:99px;font-size:.88rem;font-weight:700}
+.movement-card h3{font-size:1.65rem;color:#245b91;margin:13px 0 7px}
+.movement-card p{max-width:680px;margin:9px auto}
+.movement-how,.movement-adapt{text-align:left;background:#f7f9fc;padding:10px 12px;border-radius:10px}
+.movement-adapt{background:#f1f8f2}
+.movement-count,.movement-source,.movement-safety{font-size:.9rem;color:#53657a;text-align:center}
+.movement-source{margin:14px auto 4px}
+.movement-safety{max-width:780px;margin:8px auto 0}
+#movementBreak{scroll-margin-top:82px}
+@media(max-width:520px){.movement-panel{padding:14px}.movement-card{padding:14px}.movement-card h3{font-size:1.4rem}}
+
 </style></head>
 <body id="top">
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
@@ -121,6 +147,7 @@ p{margin-top:7px;margin-bottom:10px}
 <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
 <div class="nav-links" id="navLinks">
 <a href="#top">🏠 Accueil</a>
+<a href="#movementBreak">⚡ Pause active</a>
 <a href="#vocabulaire">📚 Vocabulaire</a>
 <a href="#motMystere">🎮 Jeux</a>
 <a href="#expressionDuJour">💬 Expressions</a>
@@ -142,12 +169,33 @@ p{margin-top:7px;margin-bottom:10px}
 <div class="panel" style="margin-top:18px;margin-bottom:12px"><h3>😊 Comment es-tu ?</h3><p>Choisis un adjectif pour décrire ta personnalité.</p><div class="filters"><label>Je suis…<select id="personality"><option value="sympa">sympa – nice</option><option value="timide">timide – shy</option><option value="sensible">sensible – sensitive</option><option value="drôle">drôle – funny</option><option value="bavard(e)">bavard(e) – chatty</option><option value="content(e)">content(e) – happy</option><option value="strict(e)">strict(e) – strict</option><option value="intelligent(e)">intelligent(e) – clever</option><option value="souriant(e)">souriant(e) – smiley</option><option value="amusant(e)">amusant(e) – amusing</option><option value="amical(e)">amical(e) – friendly</option><option value="obstiné(e)">obstiné(e) – stubborn</option><option value="maladroit(e)">maladroit(e) – clumsy</option><option value="égoïste">égoïste – selfish</option></select></label></div><p><strong>Ta phrase :</strong> <span id="personalitySentence" aria-live="polite">Je suis sympa.</span></p><p class="muted" style="margin-bottom:0">Tu peux choisir un autre adjectif pour changer ta phrase.</p></div>
 <button id="checkinBtn">Valider</button><p id="checkinResult" aria-live="polite"></p></section>
 
+<section class="movement-panel" id="movementBreak" aria-labelledby="movementTitle">
+  <div class="movement-heading">
+    <span class="movement-kicker">On bouge un peu !</span>
+    <h2 id="movementTitle">⚡ La pause active du jour</h2>
+    <p>Une petite pause pour bouger, se concentrer et repartir du bon pied. Une nouvelle idée est proposée chaque jour !</p>
+  </div>
+  <article class="movement-card" aria-live="polite">
+    <div class="movement-meta"><span id="movementType">Jeu collectif</span><span id="movementDuration">2–3 minutes</span></div>
+    <h3 id="movementName">Silent Ball 🤫</h3>
+    <p id="movementDescription">Lance doucement une balle souple à un camarade. Le but est de garder le silence et de ne pas laisser tomber la balle !</p>
+    <p class="movement-how"><strong>Comment jouer :</strong> <span id="movementInstructions">Les élèves se lancent une balle souple. Si quelqu’un parle ou laisse tomber la balle, il/elle s’assoit. Continuez jusqu’à ce qu’il reste un joueur.</span></p>
+    <p class="movement-adapt"><strong>À adapter :</strong> <span id="movementAdaptation">Restez assis si nécessaire et utilisez une balle légère. Assurez-vous d’avoir suffisamment d’espace.</span></p>
+    <div class="actions">
+      <button type="button" id="movementNext">🎲 Une autre idée</button>
+      <button type="button" class="secondary" id="movementListen">🔊 Écouter le nom</button>
+    </div>
+    <p class="movement-count" id="movementDailyLabel">Idée du jour</p>
+  </article>
+  <p class="movement-source">Des idées inspirées du livret du NCSE pour les écoles post-primaires, avec des jeux supplémentaires pour la classe. <a href="https://ncseproductionsa.blob.core.windows.net/assets/2025/12/NCSE-Movement-Breaks-in-the-Classroom-Booklet.pdf" target="_blank" rel="noopener noreferrer">Consulter le livret officiel du NCSE ↗</a></p>
+  <p class="movement-safety">Choisis une activité adaptée à l’énergie, aux capacités et à l’espace de la classe. Les mouvements peuvent être adaptés en position assise ou debout. Surveillez l’activité et arrêtez si un élève ressent une gêne.</p>
+</section>
+
 <div class="daily-feature-layout">
 <section class="panel" id="expressionDuJour" style="border-left:7px solid var(--pink);text-align:center">
 <h2>💬 L’expression idiomatique du jour</h2>
 <p class="muted">Une expression de la fiche de révision de Sixième Année à découvrir chaque jour.</p>
-<h3 id="idiomFrench" style="font-size:1.55rem;color:var(--purple)">J’en ai ras le bol du bac</h3>
-<p id="idiomMeaning" class="hidden"></p>
+<h3 id="idiomFrench" style="font-size:1.55rem;color:var(--purple)">J’en ai ras le bol du bac</h3><p id="idiomMeaning" class="hidden"></p>
 <div class="actions"><button type="button" id="idiomReveal">Afficher la traduction</button><button type="button" class="secondary" id="idiomListen">🔊 Écouter</button><button type="button" class="secondary" id="idiomListenSlow">🐢 Plus lentement</button></div>
 <p id="idiomTranslation" aria-live="polite"></p>
 <p class="muted">Essaie de retrouver la traduction avant de la révéler !</p>
@@ -244,6 +292,38 @@ if($('dailyWordFrench')){
  $('dailyWordListen').onclick=()=>speakFrench(todaysWord[0]+'. '+todaysWord[2],0.82);
 }
 
+
+/* Daily movement break: rotates automatically each calendar day */
+const movementIdeas = [
+ {name:'Silent Ball 🤫',type:'Jeu collectif',duration:'2–3 minutes',description:'Lance doucement une balle souple à un camarade. Le défi : rester silencieux et garder la balle en jeu !',instructions:'Les élèves se lancent une balle souple. Si quelqu’un parle ou laisse tomber la balle, il/elle s’assoit. Continuez jusqu’à ce qu’il reste un joueur.',adapt:'Utilisez une balle légère, lancez doucement et gardez les élèves à une distance sûre.'},
+ {name:'Chair Aerobics 🪑',type:'Mouvement assis',duration:'2 minutes',description:'Faites travailler le haut et le bas du corps sans quitter votre chaise.',instructions:'Faites 10 extensions de jambes, 10 levers de genoux, puis 10 mouvements de bras comme si vous nagiez.',adapt:'Gardez les mouvements petits et confortables. Chacun peut choisir les mouvements qu’il souhaite faire.'},
+ {name:'Marching on the Spot 🚶',type:'Énergisant',duration:'1 minute',description:'Réveillez-vous avec une marche sur place !',instructions:'Levez un genou puis l’autre. Ajoutez le bras opposé. Accélérez doucement si vous le souhaitez.',adapt:'Peut se faire assis en levant alternativement les genoux.'},
+ {name:'Mirror Me 🪞',type:'En binômes',duration:'2 minutes',description:'Un élève mène, l’autre imite comme dans un miroir.',instructions:'Par deux, un élève fait lentement des gestes avec les bras, les épaules ou la tête. Son partenaire copie. Changez de meneur après une minute.',adapt:'Restez assis et privilégiez les gestes du haut du corps.'},
+ {name:'Wall Push-Ups 💪',type:'Renforcement doux',duration:'1–2 minutes',description:'Un petit défi de force contre le mur.',instructions:'Placez les mains contre un mur dégagé, à hauteur de poitrine. Pliez doucement les coudes pour rapprocher le corps du mur, puis repoussez. Faites 5 à 8 répétitions.',adapt:'Choisissez un mur stable, gardez les pieds bien posés et faites le mouvement sans forcer.'},
+ {name:'Body Writing ✍️',type:'Coordination',duration:'1–2 minutes',description:'Écrivez votre prénom dans l’air avec différentes parties du corps !',instructions:'Écrivez votre prénom avec un doigt, puis avec un coude. Essayez ensuite avec l’autre main ou en dessinant une grande forme dans l’air.',adapt:'Faites de petits mouvements assis si l’espace est limité.'},
+ {name:'High Knees 🏃',type:'Énergisant',duration:'30–60 secondes',description:'Levez les genoux en alternance pour faire monter l’énergie.',instructions:'Levez le genou droit puis le gauche, en alternant. Ajoutez les bras opposés et continuez à votre rythme.',adapt:'Faites une version assise en levant les genoux un à un.'},
+ {name:'Shoulder Stretch 🌤️',type:'Calmant',duration:'1 minute',description:'Relâchez les épaules et faites une pause tranquille.',instructions:'Montez doucement les épaules vers les oreilles puis relâchez. Faites quelques cercles vers l’arrière, puis étirez doucement un bras à la fois.',adapt:'Restez dans une amplitude confortable et ne forcez jamais l’étirement.'},
+ {name:'Rock, Paper, Scissors ✊',type:'Défi en binômes',duration:'2 minutes',description:'Pierre, feuille, ciseaux… avec un mini-défi mouvement !',instructions:'Jouez à pierre, feuille, ciseaux avec un partenaire. Le gagnant choisit un mouvement doux pour les deux : 5 levers de bras, 5 marches sur place ou 5 rotations d’épaules.',adapt:'Choisissez ensemble un mouvement adapté. Les gestes peuvent se faire assis.'},
+ {name:'Chair Yoga: Cat & Cow 🐈',type:'Calmant',duration:'1–2 minutes',description:'Un mouvement lent pour détendre le dos et les épaules.',instructions:'Assis, posez les pieds au sol. Arrondissez doucement le dos en baissant le menton, puis redressez-vous et ouvrez légèrement la poitrine. Répétez lentement.',adapt:'Gardez le mouvement doux et arrêtez si vous ressentez une gêne.'},
+ {name:'Jumping Jacks ⭐',type:'Énergisant',duration:'30 secondes',description:'Faites quelques étoiles avec les bras et les jambes !',instructions:'Écartez les pieds et levez les bras, puis revenez à la position de départ. Répétez à votre rythme.',adapt:'Faites des demi-jacks sans sauter, ou levez simplement les bras en restant assis.'},
+ {name:'Breathing Reset 🌿',type:'Respiration',duration:'1 minute',description:'On ralentit et on se recentre avant de reprendre le travail.',instructions:'Posez les pieds au sol. Inspirez lentement par le nez, puis expirez doucement. Répétez quatre fois sans retenir votre souffle.',adapt:'Chacun respire naturellement et peut garder les yeux ouverts.'},
+ {name:'Book Aerobics 📚',type:'Mouvement assis ou debout',duration:'1–2 minutes',description:'Transformez un cahier léger en accessoire de mouvement.',instructions:'Avec un cahier léger, faites 5 flexions de bras, puis tenez-le devant vous et tournez doucement le buste à gauche et à droite.',adapt:'Utilisez un cahier léger, gardez-le près du corps et faites les mouvements assis si besoin.'},
+ {name:'March, Clap, Freeze 👏',type:'Jeu collectif',duration:'2 minutes',description:'Écoutez le rythme et réagissez aux consignes.',instructions:'Marchez doucement sur place. Quand le professeur dit « clap », tapez une fois dans les mains. Quand il dit « freeze », arrêtez-vous comme une statue.',adapt:'Les élèves peuvent faire les gestes des bras en restant assis.'}
+];
+let movementIndex = Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,0))/86400000) % movementIdeas.length;
+function showMovement(){
+ const idea=movementIdeas[movementIndex];
+ $('movementType').textContent=idea.type;
+ $('movementDuration').textContent=idea.duration;
+ $('movementName').textContent=idea.name;
+ $('movementDescription').textContent=idea.description;
+ $('movementInstructions').textContent=idea.instructions;
+ $('movementAdaptation').textContent=idea.adapt;
+ $('movementDailyLabel').textContent='Idée '+(movementIndex+1)+' sur '+movementIdeas.length+' · Change automatiquement chaque jour';
+}
+$('movementNext').addEventListener('click',()=>{movementIndex=(movementIndex+1)%movementIdeas.length;showMovement()});
+$('movementListen').addEventListener('click',()=>speakFrench($('movementName').textContent,0.82));
+showMovement();
 
 /* Mobile navigation menu */
 const navToggle=document.getElementById('navToggle');
@@ -397,8 +477,7 @@ function numberToFrench(n){
   return 'cent';
  }
  function under1000(x){
-  if(x<100)return under100(x);
-  let h=Math.floor(x/100),r=x%100,head=h===1?'cent':u[h]+' cent';
+  if(x<100)return under100(x);  let h=Math.floor(x/100),r=x%100,head=h===1?'cent':u[h]+' cent';
   if(r===0)return h===1?'cent':head+'s';
   return head+' '+under100(r);
  }
