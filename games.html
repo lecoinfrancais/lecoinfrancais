@@ -207,6 +207,17 @@ html.press-view #presseFrancophone{display:block!important}
 .sentence-actions,.verb-challenge-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}
 .verb-challenge-controls{justify-content:space-between}
 .sentence-placeholder{color:#777;font-style:italic}
+
+/* Options de lecture – shared accessibility controls */
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fffefa;border:1px solid #eee8df;border-radius:16px;padding:12px;margin:18px 0}
+.toolbar strong{margin-right:4px}
+.toolbar button{border:1px solid #ded5e9;background:#f0ebf8;color:#49356f;padding:8px 12px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.toolbar button[aria-pressed=true]{background:#49356f;color:white}
+body.dys-font{font-family:Arial,Verdana,sans-serif;letter-spacing:.025em;word-spacing:.08em}
+body.dys-spacing{line-height:2}
+body.soft-bg{background:#f4f0e5}
+body.large-text{font-size:20px}
+@media(max-width:600px){.toolbar{align-items:stretch}.toolbar button{flex:1}}
 </style></head>
 <body id="top">
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
@@ -220,6 +231,7 @@ html.press-view #presseFrancophone{display:block!important}
 <a href="presse.html">📰 Presse française</a>
 </div>
 </nav>
+<section class="toolbar" aria-label="Options de lecture"><strong>Options de lecture :</strong><button type="button" data-access="large" aria-pressed="false">A+ Texte plus grand</button><button type="button" data-access="font" aria-pressed="false">Police claire</button><button type="button" data-access="spacing" aria-pressed="false">Plus d’espace</button><button type="button" data-access="soft" aria-pressed="false">Fond doux</button><button type="button" data-reset-access>Réinitialiser</button></section>
 
 <main>
 <section class="panel" aria-labelledby="intro-title">
@@ -692,4 +704,22 @@ leaving:[['Si j’avais le temps, je ___ davantage. (voyager)','voyagerais',['vo
 function show(){let q=questions[level][index];$('verbQuestion').textContent=q[0];$('verbOptions').replaceChildren();q[2].forEach(v=>{let b=document.createElement('button');b.type='button';b.textContent=v;b.disabled=!active;b.onclick=()=>{if(!active)return;active=false;clearInterval(timer);if(v===q[1]){score++;$('verbFeedback').textContent='Correct ! Bien joué ! 🎉';}else{$('verbFeedback').textContent='Pas tout à fait. La bonne réponse était : '+q[1]+'.';}$('verbScore').textContent=score;Array.from($('verbOptions').children).forEach(x=>x.disabled=true);};$('verbOptions').append(b);});}
 function start(){clearInterval(timer);active=true;time=20;$('verbTimer').textContent=time;$('verbFeedback').textContent='Vite ! Choisis la bonne conjugaison.';show();timer=setInterval(()=>{time--;$('verbTimer').textContent=time;if(time<=0){clearInterval(timer);active=false;$('verbFeedback').textContent='Temps écoulé ! La réponse était : '+questions[level][index][1]+'.';Array.from($('verbOptions').children).forEach(x=>x.disabled=true);}},1000);}
 $('verbStart').onclick=start;$('verbNext').onclick=()=>{clearInterval(timer);active=false;index=(index+1)%questions[level].length;show();$('verbFeedback').textContent='Clique sur Commencer pour lancer le chrono.';};$('verbLevel').onchange=e=>{clearInterval(timer);active=false;level=e.target.value;index=0;score=0;$('verbScore').textContent='0';$('verbTimer').textContent='20';show();$('verbFeedback').textContent='Clique sur Commencer pour lancer le chrono.';};show();})();
+</script>
+<script>
+(function(){
+ const body=document.body, key='lcf-accessibility';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
+ function apply(){
+  body.classList.toggle('dys-font',!!saved.font);
+  body.classList.toggle('dys-spacing',!!saved.spacing);
+  body.classList.toggle('soft-bg',!!saved.soft);
+  body.classList.toggle('large-text',!!saved.large);
+  document.querySelectorAll('[data-access]').forEach(b=>b.setAttribute('aria-pressed',String(!!saved[b.dataset.access])));
+ }
+ function persist(){try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}}
+ document.querySelectorAll('[data-access]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.access;saved[k]=!saved[k];persist();apply();}));
+ document.querySelectorAll('[data-reset-access]').forEach(b=>b.addEventListener('click',()=>{saved={};persist();apply();}));
+ apply();
+})();
 </script></body></html>
