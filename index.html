@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="home-view">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <title>Le Coin Français avec Mme Bourke | French Learning &amp; Revision</title>
@@ -187,6 +187,15 @@ html:not(.games-view) #gamesContent{display:none!important}
 html.games-view main > :not(#gamesContent){display:none!important}
 html.games-view #gamesContent{display:block!important}
 html.games-view #gamesContent .section-title{color:var(--plum)}
+
+/* Homepage: show only the four daily classroom features */
+html.home-view main > :not(.checkin):not(#movementBreak):not(.daily-feature-layout){display:none!important}
+/* Dedicated Games page */
+html.games-view main > :not(#gamesContent){display:none!important}
+html.games-view #gamesContent{display:block!important}
+/* Dedicated French Press page */
+html.press-view main > :not(#presseFrancophone){display:none!important}
+html.press-view #presseFrancophone{display:block!important}
 </style></head>
 <body id="top">
 <header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
@@ -194,12 +203,10 @@ html.games-view #gamesContent .section-title{color:var(--plum)}
 <nav class="site-nav" id="siteNav" aria-label="Navigation principale">
 <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
 <div class="nav-links" id="navLinks">
-<a href="index.html#top">🏠 Accueil</a>
-<a href="index.html?view=games">🎮 Jeux</a>
-<a href="culture.html">🎭 Culture française</a>
-<a href="index.html#movementBreak">⚡ Pause active</a>
-<a href="index.html#expressionDuJour">💬 Expressions</a>
-<a href="index.html#presseFrancophone">📰 Presse</a>
+<a href="index.html">🏠 Accueil</a>
+<a href="games.html">🎮 Jeux</a>
+<a href="culture.html">🎭 Culture</a>
+<a href="presse.html">📰 Presse française</a>
 </div>
 </nav>
 
