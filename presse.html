@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr" class="press-view">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<title>La presse française | Le Coin Français</title>
+<meta name="description" content="Apprends et révise le français avec Mme Bourke : ressources gratuites, vocabulaire, jeux interactifs, expressions, écoute et révision pour Junior Cycle et Leaving Certificate.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lecoinfrancais.github.io/lecoinfrancais/">
+<meta name="theme-color" content="#432a91">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Coin Français avec Mme Bourke | French Learning &amp; Revision">
+<meta property="og:description" content="Ressources gratuites pour apprendre et réviser le français : vocabulaire, jeux interactifs, expressions et préparation au Junior Cycle et au Leaving Certificate.">
+<meta property="og:url" content="https://lecoinfrancais.github.io/lecoinfrancais/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Le Coin Français avec Mme Bourke">
+<meta name="twitter:description" content="French learning and revision resources for Junior Cycle and Leaving Certificate students.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Le Coin Français avec Mme Bourke",
+  "alternateName": "Le Coin Français",
+  "url": "https://lecoinfrancais.github.io/lecoinfrancais/",
+  "inLanguage": ["fr", "en"],
+  "description": "Free French learning and revision resources, vocabulary, interactive games and exam preparation for Junior Cycle and Leaving Certificate students."
+}
+</script>
+<script>if(new URLSearchParams(location.search).get('view')==='games')document.documentElement.classList.add('games-view');</script>
+<style>
+:root{--blue:#4361ee;--purple:#7b2cbf;--pink:#ff6b6b;--cream:#fff8e8;--ink:#253047;--mint:#95d5b2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));color:white;text-align:center;padding:42px 18px 58px;border-radius:0 0 38px 38px}
+header h1{font-family:'Fredoka','Trebuchet MS',sans-serif;font-size:clamp(2.35rem,5.8vw,4rem);font-weight:700;letter-spacing:.01em;margin:0;text-shadow:0 2px 3px #24135a30}header .site-subtitle{font-family:'Fredoka','Trebuchet MS',sans-serif;color:white;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:500;letter-spacing:.04em;margin:8px 0 12px;text-shadow:0 1px 2px #24135a25}header p{font-size:1.15rem}
+main{max-width:1100px;margin:auto;padding:24px 18px 50px}.checkin,.panel,.card{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 12px #25304716;margin-bottom:20px}
+.checkin{background:var(--mint)}h2{color:#432a91}.filters,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-weight:bold}select,input{display:block;width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;margin-top:5px;font:inherit;background:white}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+button.secondary{background:#eee9ff;color:#352079}.tabs,.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:15px 0}
+.tabs button[aria-pressed=true]{background:var(--purple)}.flash{min-height:165px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;display:grid;place-items:center;text-align:center;font-size:2rem;font-weight:bold;padding:20px;cursor:pointer}
+.flash small{display:block;font-size:.95rem;font-weight:normal}.center{text-align:center}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.answers button{min-height:55px}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pairs button{background:#eee9ff;color:#352079;min-height:58px}.pairs button.selected{background:#ffe08a}.pairs button.done{background:#d7f4e4;color:#14532d}.feedback{min-height:28px;font-weight:bold;text-align:center;margin:12px}.hidden{display:none!important}.section-title{text-align:center;margin:40px 0 8px}.cinema-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.8rem,3.2vw,2.35rem);font-weight:700;letter-spacing:.02em;color:var(--purple);margin-top:44px;margin-bottom:12px}.muted{text-align:center;max-width:700px;margin:0 auto 20px}
+@media(max-width:520px){main{padding:18px 12px}.flash{font-size:1.6rem}}
+
+/* Le Mot Mystère */
+.wordle-panel{margin:28px 0;padding:24px;background:#fff;border-radius:20px;box-shadow:0 4px 12px #25304712;text-align:center}
+.wordle-panel h2{color:var(--purple);margin-top:0}
+.wordle-controls{display:flex;justify-content:center;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.wordle-controls label{font-weight:700;display:grid;gap:5px;text-align:left}
+.wordle-controls select,.wordle-controls input{font:inherit;padding:10px 12px;border:1px solid #cbd2e1;border-radius:10px;background:white;color:var(--ink)}
+.wordle-board{display:grid;gap:7px;justify-content:center;margin:20px auto}
+.wordle-row{display:grid;grid-template-columns:repeat(5,48px);gap:7px}
+.wordle-cell{width:48px;height:48px;border:2px solid #cbd2e1;border-radius:8px;display:grid;place-items:center;font-size:1.45rem;font-weight:800;text-transform:uppercase}
+.wordle-cell.correct{background:#65a879;border-color:#65a879;color:white}
+.wordle-cell.present{background:#e8bd4d;border-color:#e8bd4d;color:#263047}
+.wordle-cell.absent{background:#7b8290;border-color:#7b8290;color:white}
+.wordle-entry{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.wordle-entry input{width:170px;text-transform:lowercase;text-align:center;letter-spacing:.12em;font-size:1.15rem}
+.wordle-keyboard{display:grid;gap:6px;max-width:440px;margin:16px auto}
+.wordle-keyrow{display:flex;justify-content:center;gap:5px}
+.wordle-key{min-width:28px;padding:10px 7px;border:0;border-radius:7px;background:#e8eaf2;color:#253047;font-weight:700;cursor:pointer}
+.wordle-key.correct{background:#65a879;color:white}.wordle-key.present{background:#e8bd4d;color:#253047}.wordle-key.absent{background:#7b8290;color:white}
+.wordle-message{min-height:28px;font-weight:700;margin:12px 0}
+.wordle-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.wordle-legend span{display:inline-flex;align-items:center;gap:5px}.wordle-swatch{width:15px;height:15px;border-radius:4px;display:inline-block}
+@media(max-width:420px){.wordle-row{grid-template-columns:repeat(5,42px);gap:5px}.wordle-cell{width:42px;height:42px}.wordle-key{min-width:24px;padding:9px 5px}}
+
+
+/* Responsive side-by-side resource sections */
+.resource-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin:28px 0}
+.resource-layout>.panel{min-width:0;height:100%;margin-bottom:0}
+.resource-layout .section-title{margin-top:4px}
+.resource-layout .muted{margin-bottom:16px}
+.resource-layout .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.resource-layout .card{padding:16px;margin-bottom:0}
+@media(max-width:760px){.resource-layout{grid-template-columns:1fr}.resource-layout>.panel{height:auto}}
+
+
+/* Sticky responsive navigation */
+.site-nav{position:sticky;top:0;z-index:1000;background:#432a91;box-shadow:0 3px 10px #1c17402b;padding:8px 14px}
+.nav-links{max-width:1100px;margin:auto;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-links a{color:white;text-decoration:none;font-weight:700;padding:9px 13px;border-radius:10px;white-space:nowrap;transition:background .15s ease}
+.nav-links a:hover,.nav-links a:focus-visible{background:#ffffff2b;outline:2px solid #fff;outline-offset:1px}
+.nav-toggle{display:none;background:#fff;color:#432a91;font-weight:700;padding:9px 14px;border-radius:9px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+#vocabulaire,#motMystere,#expressionDuJour,#presseFrancophone,#cinema{scroll-margin-top:78px}
+@media(max-width:680px){
+ .site-nav{padding:8px 12px}
+ .nav-toggle{display:block;margin:0 auto}
+ .nav-links{display:none;flex-direction:column;align-items:stretch;padding:8px 0 4px;gap:3px}
+ .site-nav.menu-open .nav-links{display:flex}
+ .nav-links a{text-align:center;padding:10px}
+}
+
+
+/* Airier, calmer page layout */
+main{max-width:1160px;padding:22px 22px 44px}
+.checkin,.panel,.card,.wordle-panel{border-radius:16px;box-shadow:0 2px 9px #2530470d}
+.checkin,.panel{padding:18px}
+.card{padding:16px;margin-bottom:14px}
+.section-title{margin:30px 0 7px}
+h2{line-height:1.25}
+p{margin-top:7px;margin-bottom:10px}
+.grid,.filters{gap:12px}
+.daily-feature-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin:20px 0}
+.daily-feature-layout>.panel{margin:0;min-width:0;text-align:center}
+.daily-feature-layout h2{margin-top:2px}
+.daily-feature-layout .muted{margin-bottom:12px}
+.daily-word-card h3{font-size:1.65rem;color:var(--purple);margin:10px 0}
+.daily-level{font-size:.9rem;color:#596579;font-weight:700}
+.wordle-panel{margin:22px 0;padding:20px}
+.resource-layout{display:block;margin:0}
+.resource-layout>.panel{margin-bottom:22px}
+@media(max-width:680px){main{padding:16px 13px 36px}.daily-feature-layout{grid-template-columns:1fr}.daily-feature-layout>.panel{margin:0}}
+
+
+/* Distinct colour accents for the main learning areas */
+#vocabulaire{color:#176b58}
+#motMystere{border-top:7px solid #6c63c7}
+#presseFrancophone{border-top:7px solid #e0a12f}
+#cinema{border-top:7px solid #e56c78}
+#expressionDuJour{border-top:7px solid #ed8ba7}
+#dailyWordCard{border-top:7px solid #e6bd4b}
+.checkin{border-left:7px solid #269b88}
+.movement-panel{background:#f0f7ff;border:1px solid #cfe0f5;border-left:7px solid #4386c6;border-radius:18px;padding:20px;margin:22px 0;box-shadow:0 2px 9px #2530470d}
+.movement-heading{text-align:center;max-width:760px;margin:0 auto 16px}
+.movement-heading h2{color:#245b91;margin:5px 0}
+.movement-kicker{display:inline-block;background:#dcecff;color:#245b91;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.88rem}
+.movement-card{background:white;border:1px solid #dce7f3;border-radius:15px;padding:18px;max-width:780px;margin:0 auto;text-align:center}
+.movement-meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.movement-meta span{background:#edf4fb;color:#315b80;padding:5px 10px;border-radius:99px;font-size:.88rem;font-weight:700}
+.movement-card h3{font-size:1.65rem;color:#245b91;margin:13px 0 7px}
+.movement-card p{max-width:680px;margin:9px auto}
+.movement-how,.movement-adapt{text-align:left;background:#f7f9fc;padding:10px 12px;border-radius:10px}
+.movement-adapt{background:#f1f8f2}
+.movement-count,.movement-source,.movement-safety{font-size:.9rem;color:#53657a;text-align:center}
+.movement-source{margin:14px auto 4px}
+.movement-safety{max-width:780px;margin:8px auto 0}
+#movementBreak{scroll-margin-top:82px}
+@media(max-width:520px){.movement-panel{padding:14px}.movement-card{padding:14px}.movement-card h3{font-size:1.4rem}}
+
+
+/* Visual refresh only — preserve all existing wording, sections and activities */
+:root{--ink:#283044;--plum:#49356f;--lav:#eee9fa;--coral:#d9877c;--paper:#fbf8f2;--line:#eee8df}
+body{background:var(--paper);color:var(--ink);font-family:'Trebuchet MS',Arial,sans-serif}
+header{position:relative;overflow:hidden;text-align:left;padding:34px max(24px,calc((100vw - 1120px)/2)) 42px;border-radius:0 0 30px 30px;background:linear-gradient(112deg,#3d315e 0%,#59477d 58%,#8c668b 100%)}
+header:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff35;border-radius:50%;right:8%;top:-175px;box-shadow:0 0 0 26px #ffffff0b,0 0 0 54px #ffffff09}
+header h1{font-size:clamp(2rem,4.4vw,3.35rem);letter-spacing:-.035em;text-shadow:none}
+header .site-subtitle{font-size:1.15rem;letter-spacing:.13em;text-transform:uppercase;opacity:.9;margin:2px 0 10px}
+header>div{position:absolute;right:max(24px,calc((100vw - 1120px)/2));top:43px;font-size:1.35rem!important;letter-spacing:8px;opacity:.9}
+header p{font-size:1rem;margin:5px 0;opacity:.94}
+.site-nav{background:#fffdfa;border-bottom:1px solid var(--line);box-shadow:0 4px 18px #3a2c5010;padding:9px 14px}
+.nav-links a{color:#55466e;font-size:.94rem;border-radius:999px;padding:8px 13px}
+.nav-links a:hover,.nav-links a:focus-visible{background:#f0ebf8;outline:0}
+.nav-toggle{background:#f0ebf8;color:var(--plum)}
+main{max-width:1120px;padding:30px 22px 56px}
+.panel,.checkin,.card,.wordle-panel{border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 24px #4436530a;background:#fffefa}
+.panel,.checkin{padding:22px}
+h2{color:var(--plum);font-family:'Fredoka','Trebuchet MS',sans-serif;letter-spacing:-.02em}
+.section-title{font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--plum);margin:38px 0 10px}
+button{border-radius:999px;background:var(--plum);padding:11px 18px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px #49356f25}
+button.secondary{background:#f0ebf8;color:var(--plum)}
+input,select{border-color:#e4ddea;background:#fffefa}
+.checkin{background:#f1f7f1;border-left:5px solid #8bb99b}
+.checkin h2{color:#47765c}
+main>section[aria-labelledby="intro-title"]{background:linear-gradient(115deg,#fffefa 0%,#fffefa 70%,#f5eef7 100%);border:1px solid #eee6dc;border-radius:26px;padding:28px 32px;box-shadow:0 10px 28px #4436530a}
+main>section[aria-labelledby="intro-title"] h2{font-size:clamp(1.45rem,3vw,2rem)}
+.daily-feature-layout>.panel{background:#fffefa}
+#motMystere{border:1px solid #e8e0f0;border-top:5px solid #9b87c8}
+#presseFrancophone{border-top:5px solid #e5bf68}
+#cinema{border-top:5px solid #d98b91}
+#expressionDuJour{border-top:5px solid #d98b91!important}
+#dailyWordCard{border-top:5px solid #e5bf68}
+.movement-panel{background:#eff5fb;border:1px solid #dbe7f2;border-left:5px solid #8bb6d7;box-shadow:none}
+.movement-card{border:1px solid #e1eaf2;box-shadow:0 5px 18px #365b7b0b}
+.movement-kicker{background:#dcebf6;color:#426b8a}
+.movement-heading h2,.movement-card h3{color:#426b8a}
+.wordle-panel{border-top:5px solid #9b87c8}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #44365312}
+@media(max-width:680px){header{text-align:center;padding:26px 18px 30px}header>div{position:static;margin:10px auto 4px}header:after{right:-150px}main{padding:18px 13px 38px}main>section[aria-labelledby="intro-title"]{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+html:not(.games-view) #gamesContent{display:none!important}
+html.games-view main > :not(#gamesContent){display:none!important}
+html.games-view #gamesContent{display:block!important}
+html.games-view #gamesContent .section-title{color:var(--plum)}
+
+/* Homepage: show only the four daily classroom features */
+html.home-view main > :not(.checkin):not(#movementBreak):not(.daily-feature-layout){display:none!important}
+/* Dedicated Games page */
+html.games-view main > :not(#gamesContent){display:none!important}
+html.games-view #gamesContent{display:block!important}
+/* Dedicated French Press page */
+html.press-view main > :not(#presseFrancophone){display:none!important}
+html.press-view #presseFrancophone{display:block!important}
+</style></head>
+<body id="top">
+<header><h1>🇫🇷 Le Coin Français 🇫🇷</h1><h2 class="site-subtitle">avec Mme Bourke</h2><div style="font-size:1.7rem">🥐 🎵 🎬 📚 🗼 🌤️ ⭐</div><p id="greeting">Salut tout le monde !</p><p>Ton aventure française commence ici !</p></header>
+
+<nav class="site-nav" id="siteNav" aria-label="Navigation principale">
+<button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+<div class="nav-links" id="navLinks">
+<a href="index.html">🏠 Accueil</a>
+<a href="games.html">🎮 Jeux</a>
+<a href="culture.html">🎭 Culture</a>
+<a href="presse.html">📰 Presse française</a>
+</div>
+</nav>
+
+<main>
+<section class="panel" aria-labelledby="intro-title">
+<h2 id="intro-title">Ressources gratuites pour apprendre et réviser le français</h2>
+<p><strong>Le Coin Français avec Mme Bourke</strong> est un espace d’apprentissage du français destiné aux élèves du secondaire. Découvre du vocabulaire français, entraîne-toi avec des jeux interactifs, révise les expressions idiomatiques et améliore ta compréhension orale.</p>
+<p>Les activités accompagnent les élèves du <strong>Junior Cycle</strong> et du <strong>Leaving Certificate</strong> en Irlande, avec des ressources pour pratiquer le français à ton rythme.</p>
+</section>
+<section class="checkin"><h2>🌤️ Check-in quotidien</h2><p><strong>Quelle est la date aujourd'hui ?</strong></p><div class="filters">
+<label>Le jour<select id="day"><option>lundi</option><option>mardi</option><option>mercredi</option><option>jeudi</option><option>vendredi</option><option>samedi</option><option>dimanche</option></select></label>
+<label>La date<select id="date"></select></label><label>Le mois<select id="month"><option>janvier</option><option>février</option><option>mars</option><option>avril</option><option>mai</option><option>juin</option><option>juillet</option><option>août</option><option>septembre</option><option>octobre</option><option>novembre</option><option>décembre</option></select></label></div>
+<p><strong>Quel temps fait-il ?</strong></p><select id="weather"><option>☀️ Il fait beau</option><option>🌧️ Il pleut</option><option>❄️ Il neige</option><option>🌬️ Il y a du vent</option><option>⛈️ Il y a de l'orage</option><option>🌫️ Il y a du brouillard</option><option>☁️ Il fait gris</option></select>
+<div class="panel" style="margin-top:18px;margin-bottom:12px"><h3>😊 Comment es-tu ?</h3><p>Choisis un adjectif pour décrire ta personnalité.</p><div class="filters"><label>Je suis…<select id="personality"><option value="sympa">sympa – nice</option><option value="timide">timide – shy</option><option value="sensible">sensible – sensitive</option><option value="drôle">drôle – funny</option><option value="bavard(e)">bavard(e) – chatty</option><option value="content(e)">content(e) – happy</option><option value="strict(e)">strict(e) – strict</option><option value="intelligent(e)">intelligent(e) – clever</option><option value="souriant(e)">souriant(e) – smiley</option><option value="amusant(e)">amusant(e) – amusing</option><option value="amical(e)">amical(e) – friendly</option><option value="obstiné(e)">obstiné(e) – stubborn</option><option value="maladroit(e)">maladroit(e) – clumsy</option><option value="égoïste">égoïste – selfish</option></select></label></div><p><strong>Ta phrase :</strong> <span id="personalitySentence" aria-live="polite">Je suis sympa.</span></p><p class="muted" style="margin-bottom:0">Tu peux choisir un autre adjectif pour changer ta phrase.</p></div>
+<button id="checkinBtn">Valider</button><p id="checkinResult" aria-live="polite"></p></section>
+
+<section class="movement-panel" id="movementBreak" aria-labelledby="movementTitle">
+  <div class="movement-heading">
+    <span class="movement-kicker">On bouge un peu !</span>
+    <h2 id="movementTitle">⚡ La pause active du jour</h2>
+    <p>Une petite pause pour bouger, se concentrer et repartir du bon pied. Une nouvelle idée est proposée chaque jour !</p>
+  </div>
+  <article class="movement-card" aria-live="polite">
+    <div class="movement-meta"><span id="movementType">Jeu collectif</span><span id="movementDuration">2–3 minutes</span></div>
+    <h3 id="movementName">Silent Ball 🤫</h3>
+    <p id="movementDescription">Lance doucement une balle souple à un camarade. Le but est de garder le silence et de ne pas laisser tomber la balle !</p>
+    <p class="movement-how"><strong>Comment jouer :</strong> <span id="movementInstructions">Students gently throw a soft ball to each other. If someone talks or drops the ball, they sit down. Keep playing until one player remains.</span></p>
+    <p class="movement-adapt"><strong>À adapter :</strong> <span id="movementAdaptation">Restez assis si nécessaire et utilisez une balle légère. Assurez-vous d’avoir suffisamment d’espace.</span></p>
+    <div class="actions">
+      <button type="button" id="movementNext">🎲 Une autre idée</button>
+      <button type="button" class="secondary" id="movementListen">🔊 Écouter le nom</button>
+    </div>
+    <p class="movement-count" id="movementDailyLabel">Idée du jour</p>
+  </article>
+  <p class="movement-safety">Choisis une activité adaptée à l’énergie, aux capacités et à l’espace de la classe. Les mouvements peuvent être adaptés en position assise ou debout. Surveillez l’activité et arrêtez si un élève ressent une gêne.</p>
+</section>
+
+<div class="daily-feature-layout">
+<section class="panel" id="expressionDuJour" style="border-left:7px solid var(--pink);text-align:center">
+<h2>💬 L’expression idiomatique du jour</h2>
+<p class="muted">Une expression de la fiche de révision de Sixième Année à découvrir chaque jour.</p>
+<h3 id="idiomFrench" style="font-size:1.55rem;color:var(--purple)">J’en ai ras le bol du bac</h3><p id="idiomMeaning" class="hidden"></p>
+<div class="actions"><button type="button" id="idiomReveal">Afficher la traduction</button><button type="button" class="secondary" id="idiomListen">🔊 Écouter</button><button type="button" class="secondary" id="idiomListenSlow">🐢 Plus lentement</button></div>
+<p id="idiomTranslation" aria-live="polite"></p>
+<p class="muted">Essaie de retrouver la traduction avant de la révéler !</p>
+</section>
+<section class="panel daily-word-card" id="dailyWordCard">
+<h2>⭐ Mot du jour</h2>
+<p class="muted">Un nouveau mot à découvrir chaque jour.</p>
+<h3 id="dailyWordFrench">Formidable</h3>
+<p><strong>English:</strong> <span id="dailyWordEnglish">amazing</span></p>
+<p><strong>Genre / catégorie :</strong> <span id="dailyWordGender">Adjectif</span></p>
+<p><strong>Exemple :</strong> <span id="dailyWordExample">C’est une idée formidable !</span></p>
+<p class="daily-level" id="dailyWordLevel">A1–A2</p>
+<button type="button" class="secondary" id="dailyWordListen">🔊 Écouter</button>
+</section>
+</div>
+
+<div id="gamesContent">
+<section class="wordle-panel" id="motMystere">
+<h2>🔤 Le Mot Mystère – French Wordle</h2>
+<p>Devine le mot français en six essais ! Chaque mot contient cinq lettres. Choisis ton niveau et teste ton vocabulaire.</p>
+<div class="wordle-controls">
+<label>Ton niveau
+<select id="wordleLevel"><option value="jc">Junior Cycle – A1/A2</option><option value="lc">Leaving Certificate – jusqu’à B1</option></select>
+</label>
+<button type="button" id="wordleNew">Nouveau mot</button>
+</div>
+<div class="wordle-legend"><span><i class="wordle-swatch" style="background:#65a879"></i>Bonne lettre, bonne place</span><span><i class="wordle-swatch" style="background:#e8bd4d"></i>Bonne lettre, mauvaise place</span><span><i class="wordle-swatch" style="background:#7b8290"></i>Lettre absente</span></div>
+<div class="wordle-board" id="wordleBoard" aria-label="Grille de six essais"></div>
+<div class="wordle-entry"><input id="wordleGuess" maxlength="5" autocomplete="off" autocapitalize="none" placeholder="5 lettres" aria-label="Ton mot de cinq lettres"><button type="button" id="wordleSubmit">Valider</button></div>
+<div class="wordle-keyboard" id="wordleKeyboard" aria-label="Clavier français"></div>
+<p class="wordle-message" id="wordleMessage" aria-live="polite">Bonne chance !</p>
+<p id="wordleHelp" class="muted" style="margin-bottom:0">Astuce : les accents ne sont pas nécessaires pour entrer ta réponse.</p>
+</section>
+
+<h2 class="section-title" id="vocabulaire">📚 Le Coin du Vocabulaire</h2><p class="muted">Choisis ton année et un thème, puis entraîne-toi avec les jeux de vocabulaire !</p>
+<div class="panel"><div class="filters">
+<label>Mon année<select id="year"><option value="all">Toutes les années</option><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option><option value="5">5e année</option><option value="6">6e année</option></select></label>
+<label>Mon thème<select id="topic"><option value="all">Tous les thèmes</option><option value="maison">La maison</option><option value="famille">La famille</option><option value="vacances">Les vacances</option><option value="nourriture">La nourriture</option><option value="loisirs">Les loisirs</option><option value="environnement">L'environnement</option><option value="verbs">Les verbes</option><option value="ecole">L’école – 1re année</option><option value="numbers">Les nombres</option></select></label></div>
+<div class="tabs"><button data-tab="flash" aria-pressed="true">🃏 Flashcards</button><button data-tab="quiz" aria-pressed="false">❓ Quiz</button><button data-tab="match" aria-pressed="false">🔗 Associations</button><button data-tab="spell" aria-pressed="false">✍️ Orthographe</button></div>
+<section id="flashPanel"><h3>🃏 Les flashcards</h3><p class="center" id="flashCount"></p><div class="flash" id="flashCard" tabindex="0" role="button"><div><span id="flashWord">Bonjour</span><small id="flashTip">Clique pour voir la traduction</small></div></div><div class="actions"><button class="secondary" id="prev">← Précédent</button><button id="flip">Retourner</button><button class="secondary" id="next">Suivant →</button></div></section>
+<section id="quizPanel" class="hidden"><h3>❓ Le quiz</h3><div id="verbQuizSettings" class="filters hidden"><label>Niveau<select id="verbLevel"><option value="junior">Junior Cycle</option><option value="leaving">Leaving Certificate</option></select></label><label>Direction<select id="verbDirection"><option value="mixed">Mixte</option><option value="fr-en">Français → Anglais</option><option value="en-fr">Anglais → Français</option></select></label></div><p class="center" id="quizCount"></p><h2 class="center" id="question"></h2><div class="actions hidden" id="numberAudioControls"><button type="button" id="speakNumber">🔊 Écouter le nombre</button><button type="button" id="speakNumberSlow">🐢 Plus lentement</button></div><div class="actions" id="ecoleAudioControls"><button type="button" id="speakQuestion">🔊 Écouter</button><button type="button" id="speakQuestionSlow">🐢 Plus lentement</button></div><div class="answers" id="answers"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><div class="actions"><button id="quizNext" class="hidden">Question suivante</button></div></section>
+<section id="matchPanel" class="hidden"><h3>🔗 Trouve les bonnes associations</h3><p>Choisis un mot français puis sa traduction anglaise.</p><div class="pairs" id="pairs"></div><p class="feedback" id="matchFeedback" aria-live="polite"></p><div class="actions"><button class="secondary" id="restartMatch">Recommencer</button></div></section>
+<section id="spellPanel" class="hidden"><h3>✍️ À toi d'écrire !</h3><p class="center" id="spellCount"></p><h2 class="center" id="spellQuestion"></h2><div class="actions hidden" id="numberSpellAudio"><button type="button" id="speakSpellNumber">🔊 Écouter le nombre</button><button type="button" id="speakSpellNumberSlow">🐢 Plus lentement</button></div><label for="spellAnswer">Écris le mot en français</label><input id="spellAnswer" placeholder="Ta réponse..." autocomplete="off"><div class="actions"><button id="checkSpell">Vérifier</button><button class="secondary" id="nextSpell">Suivant</button></div><p class="feedback" id="spellFeedback" aria-live="polite"></p></section>
+</div>
+
+
+</div>
+
+<section class="panel" id="presseFrancophone" style="margin-top:32px">
+<h2 class="section-title">📰 La Presse Francophone</h2>
+<p class="muted">Lis, écoute et découvre l’actualité en français ! Choisis un site selon ton niveau et tes intérêts.</p>
+<div class="grid">
+<article class="card"><h3>1jour1actu</h3><p>Des articles, vidéos et podcasts qui expliquent l’actualité avec des mots simples. Une excellente porte d’entrée pour les jeunes lecteurs et les apprenants de français.</p><p><strong>Niveau conseillé :</strong> A2–B1 (selon le sujet)</p><p><a href="https://www.1jour1actu.com/" target="_blank" rel="noopener noreferrer">Découvrir 1jour1actu ↗</a></p></article>
+<article class="card"><h3>Le Monde</h3><p>Un grand quotidien français avec des articles sur la France, le monde, la culture et la société. Certains articles sont réservés aux abonnés.</p><p><strong>Niveau conseillé :</strong> B1 et plus</p><p><a href="https://www.lemonde.fr/" target="_blank" rel="noopener noreferrer">Lire Le Monde ↗</a></p></article>
+<article class="card"><h3>TV5MONDE – Informations</h3><p>Des actualités internationales et des reportages en français. Tu peux choisir des sujets qui t’intéressent.</p><p><strong>Niveau conseillé :</strong> A2–B1+</p><p><a href="https://information.tv5monde.com/" target="_blank" rel="noopener noreferrer">Lire TV5MONDE ↗</a></p></article>
+<article class="card"><h3>RFI – Journal en français facile</h3><p>Un journal d’actualité avec un français simplifié, l’audio et une transcription pour t’aider à comprendre.</p><p><strong>Niveau conseillé :</strong> A2–B1</p><p><a href="https://francaisfacile.rfi.fr/fr/" target="_blank" rel="noopener noreferrer">Écouter et lire RFI ↗</a></p></article>
+<article class="card"><h3>franceinfo</h3><p>Les dernières actualités en France et dans le monde, avec des articles, des vidéos et des reportages.</p><p><strong>Niveau conseillé :</strong> B1 et plus</p><p><a href="https://www.franceinfo.fr/" target="_blank" rel="noopener noreferrer">Lire franceinfo ↗</a></p></article>
+<article class="card"><h3>20 Minutes</h3><p>Un site d’actualité avec des articles courts sur la société, les loisirs, le sport et les événements.</p><p><strong>Niveau conseillé :</strong> B1 et plus</p><p><a href="https://www.20minutes.fr/" target="_blank" rel="noopener noreferrer">Lire 20 Minutes ↗</a></p></article>
+</div>
+<p class="muted" style="margin-top:16px">💡 Conseil : commence par lire le titre et repérer les mots que tu connais. Essaie ensuite de résumer l’article en deux ou trois phrases en français.</p>
+</section>
+
+
+
+
+<h2 class="section-title">🌟 Explore aussi</h2><div class="grid">
+<article class="card"><h3>🎵 Musique française</h3><p>Découvre Angèle, Stromae, Indila et bien d'autres artistes.</p></article>
+<article class="card"><h3>🎬 Séries françaises</h3><p>Lupin, Extra French et d'autres recommandations pour pratiquer ton français.</p></article>
+<article class="card"><h3>📄 Examination Material Archive</h3><p>Accède aux sujets officiels du Junior Cycle et du Leaving Certificate, ainsi qu’aux marking schemes pour vérifier tes réponses.</p><p><a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener noreferrer">Ouvrir l’archive officielle de la SEC ↗</a></p></article>
+<article class="card"><h3>🏆 Défis &amp; badges</h3><p>Relève les défis, entraîne-toi régulièrement et célèbre tes progrès !</p></article>
+
+<article class="card"><h3>♿ Accessibilité</h3><p>Lis à ton rythme : les activités sont simples à utiliser et faciles à lire.</p></article></div>
+</main><footer class="center" style="padding:25px">🇫🇷 Le Coin Français avec Mme Bourke</footer>
+<script>
+const $=id=>document.getElementById(id);
+
+/* Mot du jour : rotation quotidienne */
+const dailyWords=[
+['ami','friend','Mon ami habite à Galway.','A1','Nom masculin : un ami'],['maison','house','Ma maison est près de l’école.','A1','Nom féminin : une maison'],['heureux','happy','Je suis heureux aujourd’hui.','A1','Adjectif : masculin heureux / féminin heureuse'],['voyager','to travel','J’aime voyager avec ma famille.','A1','Verbe : pas de genre'],['pluie','rain','Aujourd’hui, il pleut.','A1','Nom féminin : la pluie'],['choisir','to choose','Je vais choisir un dessert.','A2','Verbe : pas de genre'],['conseil','advice','Je demande conseil à mon professeur.','A2','Nom masculin : un conseil'],['environnement','environment','Il faut protéger l’environnement.','A2','Nom masculin : l’environnement'],['partager','to share','Nous aimons partager nos idées.','A2','Verbe : pas de genre'],['réussir','to succeed','Je veux réussir mes examens.','A2','Verbe : pas de genre'],['pourtant','however','Il pleut ; pourtant, je vais sortir.','B1','Adverbe : pas de genre'],['améliorer','to improve','Je voudrais améliorer mon français.','B1','Verbe : pas de genre'],['soutenir','to support','Il est important de soutenir ses amis.','B1','Verbe : pas de genre'],['comportement','behaviour','Le comportement des élèves est important.','B1','Nom masculin : un comportement'],['défi','challenge','Apprendre une langue est un beau défi.','B1','Nom masculin : un défi'],['confiance','confidence','Il faut avoir confiance en soi.','B1','Nom féminin : la confiance'],['quotidien','daily life','La musique fait partie de mon quotidien.','B1','Nom masculin : le quotidien'],['économiser','to save money','J’essaie d’économiser pour les vacances.','B1','Verbe : pas de genre'],['inconvénient','disadvantage','Le bruit est un inconvénient en ville.','B1','Nom masculin : un inconvénient'],['s’engager','to get involved','Les jeunes peuvent s’engager dans leur communauté.','B1','Verbe pronominal : pas de genre'],['découvrir','to discover','J’adore découvrir de nouveaux endroits.','A2','Verbe : pas de genre'],['loisir','leisure activity','La lecture est mon loisir préféré.','A2','Nom masculin : un loisir'],['inquiet','worried','Je suis inquiet avant l’examen.','A2','Adjectif : masculin inquiet / féminin inquiète'],['accueillir','to welcome','Nous allons accueillir les visiteurs.','B1','Verbe : pas de genre'],['réduire','to reduce','Nous devons réduire nos déchets.','B1','Verbe : pas de genre'],['bénévole','volunteer','Elle travaille comme bénévole.','B1','Nom : un bénévole / une bénévole (même forme)'],['embouteillage','traffic jam','Il y a un embouteillage en centre-ville.','B1','Nom masculin : un embouteillage'],['essentiel','essential','Le sommeil est essentiel pour la santé.','B1','Adjectif : masculin essentiel / féminin essentielle'],['progrès','progress','Je fais des progrès en français.','B1','Nom masculin : un progrès'],['réfléchir','to think','Je dois réfléchir avant de répondre.','B1','Verbe : pas de genre']
+];
+const localDate=new Date(),dayOfYear=Math.floor((new Date(localDate.getFullYear(),localDate.getMonth(),localDate.getDate())-new Date(localDate.getFullYear(),0,0))/86400000);
+const todaysWord=dailyWords[dayOfYear%dailyWords.length];
+if($('dailyWordFrench')){
+ $('dailyWordFrench').textContent=todaysWord[0];$('dailyWordEnglish').textContent=todaysWord[1];$('dailyWordGender').textContent=todaysWord[4];$('dailyWordExample').textContent=todaysWord[2];$('dailyWordLevel').textContent='Niveau '+todaysWord[3];
+ $('dailyWordListen').onclick=()=>speakFrench(todaysWord[0]+'. '+todaysWord[2],0.82);
+}
+
+
+/* Daily movement break: rotates automatically each calendar day */
+const movementIdeas = [
+ {name:'Silent Ball 🤫',type:'Jeu collectif',duration:'2–3 minutes',description:'Gently throw a soft ball to a classmate. The challenge is to stay silent and keep the ball moving!',instructions:'Les élèves se lancent une balle souple. Si quelqu’un parle ou laisse tomber la balle, il/elle s’assoit. Continuez jusqu’à ce qu’il reste un joueur.',adapt:'Use a soft, lightweight ball, throw gently and leave enough space between students.'},
+ {name:'Chair Aerobics 🪑',type:'Mouvement assis',duration:'2 minutes',description:'Move your upper and lower body without leaving your chair.',instructions:'Do 10 leg extensions, 10 knee lifts, then 10 arm movements as if you are swimming.',adapt:'Keep movements small and comfortable. Everyone can choose which movements they would like to do.'},
+ {name:'Marching on the Spot 🚶',type:'Énergisant',duration:'1 minute',description:'Wake up your body with a march on the spot!',instructions:'Lift one knee and then the other. Add the opposite arm. Gradually speed up if you like.',adapt:'This can be done seated by lifting one knee at a time.'},
+ {name:'Mirror Me 🪞',type:'En binômes',duration:'2 minutes',description:'One student leads while the other copies them like a mirror.',instructions:'In pairs, one student slowly makes movements with their arms, shoulders or head. Their partner copies them. Swap leaders after one minute.',adapt:'Stay seated and focus on upper-body movements.'},
+ {name:'Wall Push-Ups 💪',type:'Renforcement doux',duration:'1–2 minutes',description:'A gentle strength challenge against the wall.',instructions:'Stand facing a clear wall and place your hands against it at chest height. Slowly bend your elbows to bring your body towards the wall, then push back. Repeat 5–8 times.',adapt:'Use a stable wall, keep your feet firmly on the floor and do not force the movement.'},
+ {name:'Body Writing ✍️',type:'Coordination',duration:'1–2 minutes',description:'Write your name in the air using different parts of your body!',instructions:'Write your name using one finger, then an elbow. Try with your other hand or draw a large shape in the air.',adapt:'Make small movements while seated if space is limited.'},
+ {name:'High Knees 🏃',type:'Énergisant',duration:'30–60 secondes',description:'Lift your knees one at a time to get your energy going.',instructions:'Lift your right knee, then your left, alternating as you go. Add the opposite arms and continue at your own pace.',adapt:'Try a seated version by lifting one knee at a time.'},
+ {name:'Shoulder Stretch 🌤️',type:'Calmant',duration:'1 minute',description:'Relax your shoulders and take a gentle pause.',instructions:'Gently lift your shoulders towards your ears and release. Roll them backwards a few times, then gently stretch one arm at a time.',adapt:'Only stretch as far as feels comfortable. Never force a stretch.'},
+ {name:'Rock, Paper, Scissors ✊',type:'Défi en binômes',duration:'2 minutes',description:'Rock, paper, scissors… with a mini movement challenge!',instructions:'Play rock, paper, scissors with a partner. The winner chooses a gentle movement for both of you: 5 arm raises, 5 marches on the spot or 5 shoulder rolls.',adapt:'Choose a suitable movement together. All movements can be done seated.'},
+ {name:'Chair Yoga: Cat & Cow 🐈',type:'Calmant',duration:'1–2 minutes',description:'A slow movement to relax your back and shoulders.',instructions:'Sit with your feet flat on the floor. Gently round your back and lower your chin, then sit tall and gently open your chest. Repeat slowly.',adapt:'Keep the movement gentle and stop if you feel any discomfort.'},
+ {name:'Jumping Jacks ⭐',type:'Énergisant',duration:'30 secondes',description:'Make a few star shapes with your arms and legs!',instructions:'Step your feet apart and raise your arms, then return to the starting position. Repeat at your own pace.',adapt:'Do half-jacks without jumping, or simply raise your arms while seated.'},
+ {name:'Breathing Reset 🌿',type:'Respiration',duration:'1 minute',description:'Slow down and refocus before getting back to work.',instructions:'Place your feet on the floor. Breathe in slowly through your nose, then gently breathe out. Repeat four times without holding your breath.',adapt:'Everyone should breathe naturally and can keep their eyes open.'},
+ {name:'Book Aerobics 📚',type:'Mouvement assis ou debout',duration:'1–2 minutes',description:'Turn a light notebook into a movement prop.',instructions:'Using a light notebook, do 5 arm curls. Then hold it in front of you and gently turn your upper body to the left and right.',adapt:'Use a lightweight notebook, keep it close to your body and do the movements seated if needed.'},
+ {name:'March, Clap, Freeze 👏',type:'Jeu collectif',duration:'2 minutes',description:'Listen carefully and react to the instructions.',instructions:'March gently on the spot. When the teacher says “clap”, clap once. When the teacher says “freeze”, stop and stand still like a statue.',adapt:'Students can do the arm movements while seated.'}
+];
+let movementIndex = Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(new Date().getFullYear(),0,0))/86400000) % movementIdeas.length;
+function showMovement(){
+ const idea=movementIdeas[movementIndex];
+ $('movementType').textContent=idea.type;
+ $('movementDuration').textContent=idea.duration;
+ $('movementName').textContent=idea.name;
+ $('movementDescription').textContent=idea.description;
+ $('movementInstructions').textContent=idea.instructions;
+ $('movementAdaptation').textContent=idea.adapt;
+ $('movementDailyLabel').textContent='Idée '+(movementIndex+1)+' sur '+movementIdeas.length+' · Change automatiquement chaque jour';
+}
+$('movementNext').addEventListener('click',()=>{movementIndex=(movementIndex+1)%movementIdeas.length;showMovement()});
+$('movementListen').addEventListener('click',()=>speakFrench($('movementName').textContent,0.82));
+showMovement();
+
+/* Mobile navigation menu */
+const navToggle=document.getElementById('navToggle');
+const siteNav=document.getElementById('siteNav');
+if(navToggle&&siteNav){
+ navToggle.addEventListener('click',()=>{
+  const open=siteNav.classList.toggle('menu-open');
+  navToggle.setAttribute('aria-expanded',String(open));
+  navToggle.textContent=open?'✕ Fermer':'☰ Menu';
+ });
+ siteNav.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
+  siteNav.classList.remove('menu-open');
+  navToggle.setAttribute('aria-expanded','false');
+  navToggle.textContent='☰ Menu';
+ }));
+}
+
+const idioms=[["J’en ai ras le bol du bac / J’en ai marre du bac","I am sick of the Leaving Cert"],["Je travaille d’arrache-pied","I am working flat out"],["C’est la barbe","It’s a pain / it’s boring"],["C’est du gâteau","It’s a piece of cake"],["Je m’en tirerai","I will pull through"],["Je me donne à fond / Je travaille à fond","I am giving my all / I am working so hard"],["J’ai du pain sur la planche","I have a lot on my plate"],["Ce n’est pas la mer à boire","It’s not too difficult"],["Il ne faut rien laisser au hasard","You can’t leave anything to chance"],["Je garde mon sang-froid","I am keeping calm / cool"],["Après la pluie, le beau temps","There is light at the end of the tunnel"],["Vouloir, c’est pouvoir","Where there’s a will, there’s a way"],["Je suis désolé, j’ai perdu le fil (de l’histoire)","I am sorry I lost my train of thought"],["Je serai aux anges, si j’obtenais les points nécessaires pour mon cours.","I will be over the moon if I get the necessary points for my course"],["Ce n’est pas ma tasse de thé","It’s not my cup of tea"],["C’est ma bête noire !","It’s my pet hate"],["On ne fait pas d’omelette sans casser des œufs","No pain, no gain"],["Ça vaut le coup","It’s worth it"],["On n’est pas aux pièces !","We are not in a hurry!"],["Ça casse pas trois pattes à un canard.","It’s nothing to write home about / It’s no great shakes"]];
+const idiomDay=Math.floor(Date.now()/86400000);
+const idiomToday=idioms[((idiomDay%idioms.length)+idioms.length)%idioms.length];
+$('idiomFrench').textContent=idiomToday[0];
+$('idiomReveal').onclick=()=>{$('idiomTranslation').textContent=$('idiomTranslation').textContent? '':idiomToday[1];$('idiomReveal').textContent=$('idiomTranslation').textContent?'Cacher la traduction':'Afficher la traduction'};
+$('idiomListen').onclick=()=>speakFrench(idiomToday[0],0.82);
+$('idiomListenSlow').onclick=()=>speakFrench(idiomToday[0],0.58);
+
+$('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
+for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
+$('personality').onchange=()=> $('personalitySentence').textContent='Je suis '+$('personality').value+'.';
+$('checkinBtn').onclick=()=>$('checkinResult').textContent='🎉 Bravo ! +10 points ⭐';
+const words=[
+['maison',[1,2,3],'la maison','the house'],['maison',[1,2,3],'la chambre','the bedroom'],['maison',[1,2,3],'la cuisine','the kitchen'],['maison',[1,2,3],'le salon','the living room'],['maison',[1,2,3],'la salle de bains','the bathroom'],['maison',[2,3,5],'le jardin','the garden'],['maison',[2,3,5],'à côté de','next to'],
+['famille',[1,2,3],'la mère','the mother'],['famille',[1,2,3],'le père','the father'],['famille',[1,2,3],'la sœur','the sister'],['famille',[1,2,3],'le frère','the brother'],['famille',[1,2,3],'les parents','the parents'],['famille',[2,3,5],'les grands-parents','the grandparents'],['famille',[2,3,5],'la fille','the daughter'],
+['vacances',[2,3,5,6],'les vacances','the holidays'],['vacances',[2,3,5,6],'la plage','the beach'],['vacances',[2,3,5,6],'la montagne','the mountains'],['vacances',[2,3,5,6],'l’hôtel','the hotel'],['vacances',[2,3,5,6],'le passeport','the passport'],['vacances',[2,3,5,6],'se baigner','to go swimming'],['vacances',[3,5,6],'faire une randonnée','to go hiking'],['vacances',[3,5,6],'découvrir','to discover'],
+['nourriture',[1,2,3],'le pain','the bread'],['nourriture',[1,2,3],'le fromage','the cheese'],['nourriture',[1,2,3],'une pomme','an apple'],['nourriture',[1,2,3],'l’eau','the water'],['nourriture',[1,2,3],'le poulet','the chicken'],['nourriture',[2,3,5],'les légumes','the vegetables'],['nourriture',[3,5,6],'un repas équilibré','a balanced meal'],
+['loisirs',[1,2,3,6],'écouter de la musique','to listen to music'],['loisirs',[1,2,3,6],'regarder la télé','to watch TV'],['loisirs',[1,2,3],'jouer au foot','to play football'],['loisirs',[1,2,3,6],'danser','to dance'],['loisirs',[2,3,5],'faire du vélo','to go cycling'],['loisirs',[2,3,5],'sortir avec mes amis','to go out with my friends'],['loisirs',[3,5,6],'passer du temps en famille','to spend time with family'],
+['environnement',[3,5,6],'l’environnement','the environment'],['environnement',[3,5,6],'la pollution','pollution'],['environnement',[3,5,6],'recycler','to recycle'],['environnement',[3,5,6],'protéger','to protect'],['environnement',[3,5,6],'les déchets','waste / rubbish'],['environnement',[3,5,6],'le changement climatique','climate change'],['environnement',[5,6],'économiser l’énergie','to save energy'],['environnement',[5,6],'les énergies renouvelables','renewable energies']
+,
+['verbs',[1,2,3,5,6],"aimer","to like / to love"],
+['verbs',[1,2,3,5,6],"parler","to speak"],
+['verbs',[1,2,3,5,6],"regarder","to watch / to look at"],
+['verbs',[1,2,3,5,6],"écouter","to listen to"],
+['verbs',[1,2,3,5,6],"travailler","to work"],
+['verbs',[1,2,3,5,6],"étudier","to study"],
+['verbs',[1,2,3,5,6],"habiter","to live"],
+['verbs',[1,2,3,5,6],"visiter","to visit"],
+['verbs',[1,2,3,5,6],"jouer","to play"],
+['verbs',[1,2,3,5,6],"chanter","to sing"],
+['verbs',[1,2,3,5,6],"manger","to eat"],
+['verbs',[1,2,3,5,6],"danser","to dance"],
+['verbs',[1,2,3,5,6],"porter","to wear / to carry"],
+['verbs',[1,2,3,5,6],"acheter","to buy"],
+['verbs',[1,2,3,5,6],"chercher","to look for"],
+['verbs',[1,2,3,5,6],"emprunter","to borrow"],
+['verbs',[1,2,3,5,6],"téléphoner","to telephone / to call"],
+['verbs',[1,2,3,5,6],"préparer","to prepare"],
+['verbs',[1,2,3,5,6],"voyager","to travel"],
+['verbs',[1,2,3,5,6],"commencer","to begin / to start"],
+['verbs',[1,2,3,5,6],"louer","to rent"],
+['verbs',[1,2,3,5,6],"essayer","to try"],
+['verbs',[1,2,3,5,6],"ajouter","to add"],
+['verbs',[1,2,3,5,6],"annuler","to cancel"],
+['verbs',[1,2,3,5,6],"donner","to give"],
+['verbs',[1,2,3,5,6],"casser","to break"],
+['verbs',[1,2,3,5,6],"coûter","to cost"],
+['verbs',[1,2,3,5,6],"fumer","to smoke"],
+['verbs',[1,2,3,5,6],"gagner","to win / to earn"],
+['verbs',[1,2,3,5,6],"lutter","to fight / to struggle"],
+['verbs',[1,2,3,5,6],"gaspiller","to waste"],
+['verbs',[1,2,3,5,6],"tricher","to cheat"],
+['verbs',[1,2,3,5,6],"rater","to miss / to fail"],
+['verbs',[1,2,3,5,6],"patiner","to skate"],
+['verbs',[1,2,3,5,6],"tuer","to kill"],
+['verbs',[1,2,3,5,6],"trouver","to find"],
+['verbs',[1,2,3,5,6],"choisir","to choose"],
+['verbs',[1,2,3,5,6],"finir","to finish"],
+['verbs',[1,2,3,5,6],"réussir","to succeed"],
+['verbs',[1,2,3,5,6],"grandir","to grow up"],
+['verbs',[1,2,3,5,6],"grossir","to put on weight / to get bigger"],
+['verbs',[1,2,3,5,6],"réfléchir","to think / to reflect"],
+['verbs',[1,2,3,5,6],"remplir","to fill"],
+['verbs',[1,2,3,5,6],"agir","to act"],
+['verbs',[1,2,3,5,6],"bâtir","to build"],
+['verbs',[1,2,3,5,6],"punir","to punish"],
+['verbs',[1,2,3,5,6],"rougir","to blush / to turn red"],
+['verbs',[1,2,3,5,6],"vieillir","to grow old"],
+['verbs',[1,2,3,5,6],"obéir","to obey"],
+['verbs',[1,2,3,5,6],"applaudir","to applaud"],
+['verbs',[1,2,3,5,6],"établir","to establish"],
+['verbs',[1,2,3,5,6],"réunir","to bring together"],
+['verbs',[1,2,3,5,6],"ralentir","to slow down"],
+['verbs',[1,2,3,5,6],"fleurir","to flower / to bloom"],
+['verbs',[1,2,3,5,6],"accomplir","to accomplish"],
+['verbs',[1,2,3,5,6],"attendre","to wait for"],
+['verbs',[1,2,3,5,6],"vendre","to sell"],
+['verbs',[1,2,3,5,6],"perdre","to lose"],
+['verbs',[1,2,3,5,6],"répondre","to answer / to reply"],
+['verbs',[1,2,3,5,6],"entendre","to hear"],
+['verbs',[1,2,3,5,6],"rendre","to give back / to return"],
+['verbs',[1,2,3,5,6],"descendre","to go down / to descend"],
+['verbs',[1,2,3,5,6],"défendre","to defend"],
+['verbs',[1,2,3,5,6],"dépendre","to depend"],
+['verbs',[1,2,3,5,6],"mordre","to bite"],
+['verbs',[1,2,3,5,6],"tondre","to mow / to cut grass"],
+['verbs',[1,2,3,5,6],"fondre","to melt"],
+['verbs',[1,2,3,5,6],"suspendre","to hang / to suspend"],
+['verbs',[1,2,3,5,6],"quitter","to leave"]
+,
+['loisirs',[6],"lire","to read"],
+['loisirs',[6],"peindre","to paint"],
+['loisirs',[6],"bricoler","to do DIY"],
+['loisirs',[6],"jouer à des jeux vidéo","to play video games"],
+['loisirs',[6],"collectionner","to collect"],
+['loisirs',[6],"cuisiner","to cook"],
+['loisirs',[6],"chanter (une chanson)","to sing (a song)"],
+['loisirs',[6],"s’amuser","to enjoy oneself"],
+['loisirs',[6],"la lecture","reading"],
+['loisirs',[6],"le dessin","drawing"],
+['loisirs',[6],"la peinture","painting"],
+['loisirs',[6],"la photographie","photography"],
+['loisirs',[6],"la cuisine","cooking"],
+['loisirs',[6],"le jardinage","gardening"],
+['loisirs',[6],"le chant","singing"],
+['loisirs',[6],"le violoncelle","the cello"],
+['loisirs',[6],"le violon","the violin"],
+['loisirs',[6],"la flûte","the flute"],
+['loisirs',[6],"les échecs","chess"],
+['loisirs',[6],"les jeux de société","board games"],
+['loisirs',[6],"le tricot","knitting"],
+['loisirs',[6],"tricoter","to knit"],
+['loisirs',[6],"être un rat de bibliothèque","to be a bookworm"],
+['loisirs',[6],"aller en boîte","to go to a nightclub"],
+['loisirs',[6],"je suis une vraie cinéphile","I am a real film buff"],
+['loisirs',[6],"faire la fête","to party"],
+['loisirs',[6],"faire du VTT","to go mountain biking"],
+['loisirs',[6],"faire des mots croisés","to do crosswords"],
+['loisirs',[6],"faire du lèche-vitrine","to window-shop"],
+['loisirs',[6],"surfer sur internet","to surf the internet"],
+['loisirs',[6],"la harpe","the harp"],
+['loisirs',[6],"télécharger","to download"]
+].map(([topic,years,fr,en])=>({topic,years,fr,en}));
+
+function numberToFrench(n){
+ const u=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+ function under100(x){
+  if(x<=16)return u[x];
+  if(x<20)return 'dix-'+u[x-10];
+  if(x<70){let t=Math.floor(x/10),r=x%10;let base=['','','vingt','trente','quarante','cinquante','soixante'][t];return r===0?base:r===1?base+' et un':base+'-'+u[r]}
+  if(x<80)return x===71?'soixante et onze':'soixante-'+(x-60<17?u[x-60]:'dix-'+u[x-70]);
+  if(x===80)return 'quatre-vingts';
+  if(x<100)return 'quatre-vingt-'+(x-80<17?u[x-80]:'dix-'+u[x-90]);
+  return 'cent';
+ }
+ function under1000(x){
+  if(x<100)return under100(x);  let h=Math.floor(x/100),r=x%100,head=h===1?'cent':u[h]+' cent';
+  if(r===0)return h===1?'cent':head+'s';
+  return head+' '+under100(r);
+ }
+ if(n<1000)return under1000(n);
+ let th=Math.floor(n/1000),r=n%1000;
+ let head=th===1?'mille':under1000(th)+' mille';
+ return r===0?head:head+' '+under1000(r);
+}
+const juniorNumbers=Array.from({length:101},(_,n)=>({topic:'numbers',years:[1,2,3],fr:numberToFrench(n),en:String(n)}));
+const leavingNumberValues=[100,101,110,125,150,175,199,200,201,250,300,350,400,450,500,575,600,675,700,750,800,875,900,999,1000,1001,1010,1050,1100,1200,1250,1500,1750,1999,2000,2001,2024,2025,2026,2100,2345,2500,3000,3200,3456,4000,4500,5000,5678,6000,6500,7000,7500,8000,8500,9000,9500,9999];
+const leavingNumbers=leavingNumberValues.map(n=>({topic:'numbers',years:[5,6],fr:numberToFrench(n),en:String(n)}));
+words.push(...juniorNumbers,...leavingNumbers);
+const ecoleWords = [{"topic":"ecole","years":[1],"fr":"les matières scolaires","en":"school subjects"},{"topic":"ecole","years":[1],"fr":"le français","en":"French"},{"topic":"ecole","years":[1],"fr":"l’anglais","en":"English"},{"topic":"ecole","years":[1],"fr":"le gaélique","en":"Irish"},{"topic":"ecole","years":[1],"fr":"l’allemand","en":"German"},{"topic":"ecole","years":[1],"fr":"l’espagnol","en":"Spanish"},{"topic":"ecole","years":[1],"fr":"la géographie","en":"geography"},{"topic":"ecole","years":[1],"fr":"les maths","en":"maths"},{"topic":"ecole","years":[1],"fr":"l’informatique","en":"IT / computer studies"},{"topic":"ecole","years":[1],"fr":"l’éducation physique et sportive","en":"physical education"},{"topic":"ecole","years":[1],"fr":"l’histoire","en":"history"},{"topic":"ecole","years":[1],"fr":"la biologie","en":"biology"},{"topic":"ecole","years":[1],"fr":"la physique","en":"physics"},{"topic":"ecole","years":[1],"fr":"la chimie","en":"chemistry"},{"topic":"ecole","years":[1],"fr":"le dessin","en":"art / drawing"},{"topic":"ecole","years":[1],"fr":"le commerce","en":"business"},{"topic":"ecole","years":[1],"fr":"la religion","en":"religion"},{"topic":"ecole","years":[1],"fr":"les arts ménagers","en":"home economics"},{"topic":"ecole","years":[1],"fr":"la musique","en":"music"},{"topic":"ecole","years":[1],"fr":"Quelle est ta matière préférée ?","en":"What is your favourite subject?"},{"topic":"ecole","years":[1],"fr":"Ma matière préférée est…","en":"My favourite subject is…"},{"topic":"ecole","years":[1],"fr":"J’aime","en":"I like"},{"topic":"ecole","years":[1],"fr":"Je n’aime pas","en":"I don't like"},{"topic":"ecole","years":[1],"fr":"J’adore","en":"I love"},{"topic":"ecole","years":[1],"fr":"Je déteste","en":"I hate"},{"topic":"ecole","years":[1],"fr":"Pourquoi ?","en":"Why?"},{"topic":"ecole","years":[1],"fr":"Parce que","en":"Because"},{"topic":"ecole","years":[1],"fr":"C’est","en":"It is"},{"topic":"ecole","years":[1],"fr":"facile","en":"easy"},{"topic":"ecole","years":[1],"fr":"difficile","en":"difficult"},{"topic":"ecole","years":[1],"fr":"utile","en":"useful"},{"topic":"ecole","years":[1],"fr":"inutile","en":"useless"},{"topic":"ecole","years":[1],"fr":"barbant / barbante","en":"boring"},{"topic":"ecole","years":[1],"fr":"intéressant / intéressante","en":"interesting"},{"topic":"ecole","years":[1],"fr":"fort / forte","en":"strong"},{"topic":"ecole","years":[1],"fr":"mauvais / mauvaise","en":"bad"},{"topic":"ecole","years":[1],"fr":"les devoirs","en":"homework"},{"topic":"ecole","years":[1],"fr":"le","en":"the (masculine singular)"},{"topic":"ecole","years":[1],"fr":"la","en":"the (feminine singular)"},{"topic":"ecole","years":[1],"fr":"les","en":"the (plural)"},{"topic":"ecole","years":[1],"fr":"l’","en":"the (before a vowel or silent h)"},{"topic":"ecole","years":[1],"fr":"le livre","en":"the book"},{"topic":"ecole","years":[1],"fr":"le stylo","en":"the pen"},{"topic":"ecole","years":[1],"fr":"la trousse","en":"the pencil case"},{"topic":"ecole","years":[1],"fr":"la chaise","en":"the chair"},{"topic":"ecole","years":[1],"fr":"les stylos","en":"the pens"},{"topic":"ecole","years":[1],"fr":"les crayons","en":"the pencils"},{"topic":"ecole","years":[1],"fr":"l’ordinateur","en":"the computer"},{"topic":"ecole","years":[1],"fr":"l’école primaire","en":"primary school"},{"topic":"ecole","years":[1],"fr":"le collège","en":"secondary school (ages 11–15)"},{"topic":"ecole","years":[1],"fr":"le lycée","en":"upper secondary school"},{"topic":"ecole","years":[1],"fr":"la fac / l’université","en":"college / university"},{"topic":"ecole","years":[1],"fr":"un(e) élève","en":"a student / pupil"},{"topic":"ecole","years":[1],"fr":"un(e) professeur","en":"a teacher"},{"topic":"ecole","years":[1],"fr":"un cours","en":"a class / lesson"},{"topic":"ecole","years":[1],"fr":"un contrôle","en":"a test"},{"topic":"ecole","years":[1],"fr":"un examen blanc","en":"a mock exam"},{"topic":"ecole","years":[1],"fr":"réussir","en":"to pass / succeed"},{"topic":"ecole","years":[1],"fr":"rater","en":"to fail"},{"topic":"ecole","years":[1],"fr":"redoubler","en":"to repeat a year"},{"topic":"ecole","years":[1],"fr":"sauter une année","en":"to skip a year"},{"topic":"ecole","years":[1],"fr":"Je suis","en":"I am"},{"topic":"ecole","years":[1],"fr":"Tu es","en":"You are (singular, informal)"},{"topic":"ecole","years":[1],"fr":"Il est","en":"He is"},{"topic":"ecole","years":[1],"fr":"Elle est","en":"She is"},{"topic":"ecole","years":[1],"fr":"On est","en":"One is"},{"topic":"ecole","years":[1],"fr":"Nous sommes","en":"We are"},{"topic":"ecole","years":[1],"fr":"Vous êtes","en":"You are (plural / formal)"},{"topic":"ecole","years":[1],"fr":"Ils sont","en":"They are (masculine)"},{"topic":"ecole","years":[1],"fr":"Elles sont","en":"They are (feminine)"},{"topic":"ecole","years":[1],"fr":"sympa","en":"nice"},{"topic":"ecole","years":[1],"fr":"timide","en":"shy"},{"topic":"ecole","years":[1],"fr":"sensible","en":"sensitive"},{"topic":"ecole","years":[1],"fr":"drôle","en":"funny"},{"topic":"ecole","years":[1],"fr":"bavard / bavarde","en":"chatty"},{"topic":"ecole","years":[1],"fr":"content / contente","en":"happy"},{"topic":"ecole","years":[1],"fr":"strict / stricte","en":"strict"},{"topic":"ecole","years":[1],"fr":"intelligent / intelligente","en":"clever"},{"topic":"ecole","years":[1],"fr":"souriant / souriante","en":"smiley"},{"topic":"ecole","years":[1],"fr":"amusant / amusante","en":"funny / amusing"},{"topic":"ecole","years":[1],"fr":"amical / amicale","en":"friendly"},{"topic":"ecole","years":[1],"fr":"obstiné / obstinée","en":"stubborn"},{"topic":"ecole","years":[1],"fr":"maladroit / maladroite","en":"clumsy"},{"topic":"ecole","years":[1],"fr":"égoïste","en":"selfish"},{"topic":"ecole","years":[1],"fr":"J’ai","en":"I have"},{"topic":"ecole","years":[1],"fr":"Tu as","en":"You have (singular, informal)"},{"topic":"ecole","years":[1],"fr":"Il a","en":"He has"},{"topic":"ecole","years":[1],"fr":"Elle a","en":"She has"},{"topic":"ecole","years":[1],"fr":"On a","en":"One has"},{"topic":"ecole","years":[1],"fr":"Nous avons","en":"We have"},{"topic":"ecole","years":[1],"fr":"Vous avez","en":"You have (plural / formal)"},{"topic":"ecole","years":[1],"fr":"Ils ont","en":"They have (masculine)"},{"topic":"ecole","years":[1],"fr":"Elles ont","en":"They have (feminine)"},{"topic":"ecole","years":[1],"fr":"Quel âge as-tu ?","en":"How old are you?"},{"topic":"ecole","years":[1],"fr":"J’ai treize ans.","en":"I am thirteen years old."},{"topic":"ecole","years":[1],"fr":"le gâteau d’anniversaire","en":"birthday cake"},{"topic":"ecole","years":[1],"fr":"Joyeux anniversaire !","en":"Happy Birthday!"},{"topic":"ecole","years":[1],"fr":"une fête","en":"a party"},{"topic":"ecole","years":[1],"fr":"un cadeau","en":"a gift"},{"topic":"ecole","years":[1],"fr":"vingt","en":"twenty"},{"topic":"ecole","years":[1],"fr":"vingt et un","en":"twenty-one"},{"topic":"ecole","years":[1],"fr":"vingt-huit","en":"twenty-eight"},{"topic":"ecole","years":[1],"fr":"trente et un","en":"thirty-one"},{"topic":"ecole","years":[1],"fr":"janvier","en":"January"},{"topic":"ecole","years":[1],"fr":"février","en":"February"},{"topic":"ecole","years":[1],"fr":"mars","en":"March"},{"topic":"ecole","years":[1],"fr":"avril","en":"April"},{"topic":"ecole","years":[1],"fr":"mai","en":"May"},{"topic":"ecole","years":[1],"fr":"juin","en":"June"},{"topic":"ecole","years":[1],"fr":"juillet","en":"July"},{"topic":"ecole","years":[1],"fr":"août","en":"August"},{"topic":"ecole","years":[1],"fr":"septembre","en":"September"},{"topic":"ecole","years":[1],"fr":"octobre","en":"October"},{"topic":"ecole","years":[1],"fr":"novembre","en":"November"},{"topic":"ecole","years":[1],"fr":"décembre","en":"December"},{"topic":"ecole","years":[1],"fr":"Quelle est la date aujourd’hui ?","en":"What is the date today?"},{"topic":"ecole","years":[1],"fr":"C’est le…","en":"It is the…"},{"topic":"ecole","years":[1],"fr":"Quelle est la date de ton anniversaire ?","en":"What date is your birthday?"},{"topic":"ecole","years":[1],"fr":"Mon anniversaire est le 20 juin.","en":"My birthday is on the 20th of June."},{"topic":"ecole","years":[1],"fr":"le premier","en":"the first"},{"topic":"ecole","years":[1],"fr":"Poisson d’avril","en":"April Fools’ Day"},{"topic":"ecole","years":[1],"fr":"il y a","en":"there is / there are"},{"topic":"ecole","years":[1],"fr":"Qu’est-ce qu’il y a dans ta trousse ?","en":"What is in your pencil case?"},{"topic":"ecole","years":[1],"fr":"Dans ma trousse, il y a…","en":"In my pencil case there is…"},{"topic":"ecole","years":[1],"fr":"Dans ma classe, il y a 30 élèves.","en":"There are 30 pupils in my class."}];
+const ecoleQuiz = [["Que veut dire « les matières scolaires » ?","school subjects",["school bags","school rules","school books"]],["Comment dit-on « French » en français ?","le français",["l’anglais","le gaélique","l’espagnol"]],["Comment dit-on « English » en français ?","l’anglais",["le français","l’allemand","l’espagnol"]],["Comment dit-on « Irish » en français ?","le gaélique",["l’anglais","le français","l’allemand"]],["Comment dit-on « German » en français ?","l’allemand",["l’espagnol","le gaélique","le français"]],["Comment dit-on « Spanish » en français ?","l’espagnol",["l’allemand","l’anglais","le gaélique"]],["Que veut dire « la géographie » ?","geography",["history","biology","chemistry"]],["Que veut dire « les maths » ?","maths",["music","art","history"]],["Comment dit-on « IT / computer studies » ?","l’informatique",["la physique","la chimie","la biologie"]],["Que veut dire « l’éducation physique et sportive » ?","physical education",["home economics","history","business"]],["Comment dit-on « history » en français ?","l’histoire",["la géographie","la musique","la religion"]],["Comment dit-on « biology » en français ?","la biologie",["la physique","la chimie","la géographie"]],["Comment dit-on « physics » en français ?","la physique",["la chimie","la biologie","le dessin"]],["Comment dit-on « chemistry » en français ?","la chimie",["la physique","la biologie","le commerce"]],["Que veut dire « le dessin » ?","art / drawing",["business","religion","music"]],["Que veut dire « le commerce » ?","business",["art","history","PE"]],["Que veut dire « la religion » ?","religion",["geography","biology","home economics"]],["Comment dit-on « home economics » en français ?","les arts ménagers",["les maths","les sciences","les langues"]],["Que veut dire « la musique » ?","music",["art","history","IT"]],["Quelle est ta matière préférée ?","What is your favourite subject?",["What is your favourite teacher?","What do you study?","What is your school called?"]],["Ma matière préférée est le dessin. Que veut dire cette phrase ?","My favourite subject is art.",["I hate art.","I study art.","My teacher likes art."]],["Que veut dire « J’aime » ?","I like",["I hate","I love","I don't like"]],["Que veut dire « Je n’aime pas » ?","I don't like",["I like","I hate","I love"]],["Que veut dire « J’adore » ?","I love",["I like","I hate","I don't like"]],["Que veut dire « Je déteste » ?","I hate",["I love","I like","I don't like"]],["Que veut dire « Pourquoi ? » ?","Why?",["Because","What?","When?"]],["Que veut dire « Parce que » ?","Because",["Why","It is","There is"]],["Que veut dire « C’est » ?","It is",["I am","Because","There is"]],["Comment dit-on « easy » en français ?","facile",["difficile","utile","inutile"]],["Que veut dire « difficile » ?","difficult",["easy","useful","boring"]],["Que veut dire « utile » ?","useful",["useless","interesting","difficult"]],["Que veut dire « inutile » ?","useless",["useful","easy","strong"]],["Que veut dire « barbant(e) » ?","boring",["interesting","funny","friendly"]],["Que veut dire « intéressant(e) » ?","interesting",["boring","difficult","shy"]],["Que veut dire « fort(e) » ?","strong",["bad","chatty","happy"]],["Que veut dire « mauvais(e) » ?","bad",["good","strong","useful"]],["Que veut dire « les devoirs » ?","homework",["school subjects","school bags","holidays"]],["Quel est le féminin de « barbant » ?","barbante",["barbants","barbantes","barbant"]],["Comment forme-t-on généralement le féminin d’un adjectif ?","On ajoute -e.",["On ajoute -s.","On enlève -e.","On ajoute -ent."]],["Comment forme-t-on généralement le pluriel d’un adjectif ?","On ajoute -s.",["On ajoute -e.","On enlève -s.","On ajoute -ent."]],["Si un adjectif se termine déjà par -e, que se passe-t-il au féminin ?","Il ne change pas.",["On ajoute un autre -e.","On ajoute -s.","On enlève le -e."]],["Quel article défini utilise-t-on avec un nom masculin singulier ?","le",["la","les","l’"]],["Quel article défini utilise-t-on avec un nom féminin singulier ?","la",["le","les","l’"]],["Quel article défini utilise-t-on au pluriel ?","les",["le","la","l’"]],["Que devient le/la devant un nom qui commence par une voyelle ou un h muet ?","l’",["le","la","les"]],["Quel est l’article défini de « un livre » ?","le livre",["la livre","les livre","l’ livre"]],["Quel est l’article défini de « une trousse » ?","la trousse",["le trousse","les trousse","l’trousse"]],["Quel article convient à « ordinateur » ?","l’ordinateur",["le ordinateur","la ordinateur","les ordinateur"]],["Que veut dire « les stylos » ?","the pens",["the pencil case","the chairs","the books"]],["Que veut dire « le cartable » ?","schoolbag",["pencil case","mobile phone","CD player"]],["Que veut dire « la trousse » ?","pencil case",["schoolbag","chair","computer"]],["Que veut dire « la chaise » ?","chair",["table","pencil case","schoolbag"]],["Que veut dire « le portable » ?","mobile phone",["computer","CD player","schoolbag"]],["Que veut dire « l’ordinateur » ?","computer",["mobile phone","CD player","pencil case"]],["Que veut dire « la banque » ?","bank",["pharmacy","shops","houses"]],["Que veut dire « la pharmacie » ?","pharmacy",["bank","shops","school"]],["Que veut dire « les magasins » ?","shops",["houses","baskets","pupils"]],["Que veut dire « les maisons » ?","houses",["shops","pupils","baskets"]],["Que veut dire « l’élève » ?","pupil",["teacher","schoolbag","classroom"]],["Que veut dire « le lecteur CD » ?","CD player",["mobile phone","computer","pencil case"]],["Quelle est la traduction de « Je suis » ?","I am",["I have","You are","He is"]],["Quelle est la traduction de « Tu es » ?","You are (one person, informal)",["I am","We are","They are"]],["Complète : Nous ___ élèves.","sommes",["êtes","sont","suis"]],["Complète : Elles ___ sympas.","sont",["est","sommes","êtes"]],["Quelle forme de être signifie « he is » ?","il est",["elle est","ils sont","tu es"]],["Quelle forme de être signifie « you are » (plural/formal) ?","vous êtes",["tu es","nous sommes","ils sont"]],["Que veut dire « sympa » ?","nice",["shy","strict","selfish"]],["Que veut dire « timide » ?","shy",["funny","chatty","clumsy"]],["Que veut dire « sensible » ?","sensitive",["smiley","stubborn","strong"]],["Que veut dire « drôle » ?","funny",["strict","shy","selfish"]],["Que veut dire « bavard(e) » ?","chatty",["quiet","clumsy","friendly"]],["Que veut dire « content(e) » ?","happy",["sad","strict","stubborn"]],["Que veut dire « strict(e) » ?","strict",["friendly","funny","sensitive"]],["Que veut dire « intelligent(e) » ?","clever",["clumsy","selfish","chatty"]],["Que veut dire « souriant(e) » ?","smiley",["shy","strict","stubborn"]],["Que veut dire « amusant(e) » ?","funny",["boring","bad","sensitive"]],["Que veut dire « amical(e) » ?","friendly",["selfish","strict","clumsy"]],["Que veut dire « obstiné(e) » ?","stubborn",["smiley","clever","nice"]],["Que veut dire « maladroit(e) » ?","clumsy",["chatty","strong","happy"]],["Que veut dire « égoïste » ?","selfish",["friendly","sensitive","funny"]],["Quelle est la traduction de « J’ai » ?","I have",["I am","You have","We have"]],["Quelle forme de avoir signifie « you have » (singular/informal) ?","tu as",["tu es","vous avez","ils ont"]],["Complète : Tu ___ treize ans.","as",["a","ai","avons"]],["Comment demande-t-on l’âge de quelqu’un ?","Quel âge as-tu ?",["Quelle est ta matière préférée ?","Quelle est la date aujourd’hui ?","Qu’est-ce qu’il y a dans ta trousse ?"]],["Que veut dire « J’ai treize ans » ?","I am thirteen years old.",["I have thirteen books.","I am in year thirteen.","I like thirteen subjects."]],["Que veut dire « le gâteau d’anniversaire » ?","birthday cake",["a gift","a party","birthday card"]],["Que veut dire « Joyeux anniversaire » ?","Happy Birthday",["Merry Christmas","Good luck","Good morning"]],["Que veut dire « une fête » ?","a party",["a gift","a cake","a month"]],["Que veut dire « un cadeau » ?","a gift",["a party","a birthday cake","a school subject"]],["Comment dit-on « twenty » en français ?","vingt",["trente","vingt et un","vingt-deux"]],["Comment dit-on « twenty-one » en français ?","vingt et un",["vingt-deux","vingt-six","trente et un"]],["Que veut dire « vingt-huit » ?","twenty-eight",["twenty-seven","twenty-nine","thirty"]],["Comment dit-on « thirty-one » en français ?","trente et un",["trente","vingt et un","vingt-neuf"]],["Comment dit-on « January » en français ?","janvier",["juin","juillet","février"]],["Comment dit-on « February » en français ?","février",["janvier","mars","avril"]],["Comment dit-on « March » en français ?","mars",["mai","avril","juin"]],["Comment dit-on « April » en français ?","avril",["août","mars","octobre"]],["Comment dit-on « May » en français ?","mai",["mars","juin","juillet"]],["Comment dit-on « June » en français ?","juin",["juillet","mai","janvier"]],["Comment dit-on « July » en français ?","juillet",["juin","août","septembre"]],["Comment dit-on « August » en français ?","août",["avril","octobre","juillet"]],["Comment dit-on « September » en français ?","septembre",["octobre","novembre","décembre"]],["Comment dit-on « October » en français ?","octobre",["septembre","novembre","août"]],["Comment dit-on « November » en français ?","novembre",["octobre","décembre","septembre"]],["Comment dit-on « December » en français ?","décembre",["novembre","janvier","février"]],["Que veut dire « Quelle est la date aujourd’hui ? » ?","What is the date today?",["What is your birthday?","What time is it?","What is your favourite subject?"]],["Que veut dire « C’est le 20 juin » ?","It is the 20th of June.",["My birthday is in June.","It is the 20th of July.","Today is the 2nd of June."]],["Que veut dire « Quelle est la date de ton anniversaire ? » ?","What date is your birthday?",["How old are you?","When is school?","What is today's date?"]],["Que veut dire « Mon anniversaire est le 20 juin » ?","My birthday is on the 20th of June.",["My birthday is on the 20th of July.","Today is the 20th of June.","I am 20 years old."]],["Que veut dire « le premier » ?","the first",["the second","the last","the twentieth"]],["Que veut dire « Poisson d’avril » ?","April Fools’ Day",["April fish","birthday party","New Year"]],["Que veut dire « il y a » ?","there is / there are",["it is","I have","I am"]],["Comment demande-t-on « What is in your pencil case? » ?","Qu’est-ce qu’il y a dans ta trousse ?",["Quelle est ta matière préférée ?","Quel âge as-tu ?","Quelle est la date aujourd’hui ?"]],["Comment commence-t-on à répondre « In my pencil case there is… » ?","Dans ma trousse, il y a…",["Dans ma classe, je suis…","Ma matière préférée est…","J’aime…"]],["Que veut dire « Dans ma classe, il y a 30 élèves » ?","There are 30 pupils in my class.",["I am in class 30.","My class starts at 30.","There are 30 teachers in my school."]],["À quel âge les enfants commencent-ils l’école primaire en France selon la présentation ?","Six ans",["Trois ans","Onze ans","Quatorze ans"]],["Comment appelle-t-on l’école secondaire française pour les élèves de 11 à 15 ans ?","le collège",["l’école maternelle","l’école primaire","le lycée"]],["Comment s’appelle l’examen français présenté comme équivalent au Junior Certificate ?","le diplôme national du brevet",["le baccalauréat","le Leaving Certificate","le diplôme primaire"]]];
+
+let list=[],fi=0,flipped=false,qi=0,score=0,si=0,matchList=[],selected=null,matched=0,tab='flash';
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function filtered(){let y=$('year').value,t=$('topic').value;if(t==='numbers')return words.filter(w=>w.topic==='numbers'&&(y==='all'||w.years.includes(+y)));if(t==='ecole')return (y==='all'||y==='1')?ecoleWords:[];return words.filter(w=>(y==='all'||w.years.includes(+y))&&(t==='all'||w.topic===t))}
+function showFlash(){if(!list.length){$('flashWord').textContent='Aucun mot';$('flashTip').textContent='Essaie une autre sélection';$('flashCount').textContent='';return}let w=list[fi];$('flashWord').textContent=flipped?w.en:w.fr;$('flashTip').textContent=flipped?'Clique pour voir le français':'Clique pour voir la traduction';$('flashCount').textContent='Carte '+(fi+1)+' / '+list.length}
+function flip(){if(!list.length)return;flipped=!flipped;showFlash()}
+$('flashCard').onclick=flip;$('flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('flip').onclick=flip;
+$('prev').onclick=()=>{if(list.length){fi=(fi-1+list.length)%list.length;flipped=false;showFlash()}};$('next').onclick=()=>{if(list.length){fi=(fi+1)%list.length;flipped=false;showFlash()}};
+function speakFrench(text,rate=0.82){
+ if(!('speechSynthesis' in window)){if($('quizFeedback'))$('quizFeedback').textContent='La lecture audio n’est pas disponible sur ce navigateur.';return}
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='fr-FR';
+ utterance.rate=rate;
+ utterance.pitch=1;
+ const chooseVoice=()=>{
+  const voices=synth.getVoices();
+  const frenchVoices=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('fr'));
+  const franceVoices=frenchVoices.filter(v=>v.lang.toLowerCase()==='fr-fr');
+  const preferred=franceVoices.find(v=>/audrey|amelie|amélie|thomas|france|french/i.test(v.name))||franceVoices[0]||frenchVoices.find(v=>!v.lang.toLowerCase().includes('ca'))||frenchVoices[0];
+  if(preferred)utterance.voice=preferred;
+  synth.speak(utterance);
+ };
+ const available=synth.getVoices();
+ if(available.length)chooseVoice();
+ else{
+  const onVoices=()=>{synth.removeEventListener('voiceschanged',onVoices);chooseVoice()};
+  synth.addEventListener('voiceschanged',onVoices);
+  setTimeout(()=>{if(!utterance.voice){synth.removeEventListener('voiceschanged',onVoices);chooseVoice()}},500);
+ }
+}
+function showQuiz(){ $('numberAudioControls').classList.toggle('hidden',$('topic').value!=='numbers');$('ecoleAudioControls').classList.toggle('hidden',$('topic').value!=='ecole');if($('topic').value==='numbers'){const w=list[qi%list.length];$('verbQuizSettings').classList.add('hidden');$('quizCount').textContent=($('year').value==='5'||$('year').value==='6'?'Leaving Certificate':'Junior Cycle')+' · Les nombres · Question '+(qi+1)+' · Score : '+score;$('question').textContent='Écoute le nombre et choisis la bonne réponse.';$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';const options=shuffle([w.en,...shuffle(list.filter(x=>x!==w).map(x=>x.en)).slice(0,3)]);options.forEach(opt=>{const btn=document.createElement('button');btn.textContent=opt;btn.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===w.en){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+w.en;$('quizCount').textContent='Les nombres · Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(btn)});$('speakNumber').onclick=()=>speakFrench(w.fr,0.82);$('speakNumberSlow').onclick=()=>speakFrench(w.fr,0.58);return}if($('topic').value==='ecole'){ $('ecoleAudioControls').classList.remove('hidden');$('verbQuizSettings').classList.add('hidden'); if(!window.ecoleOrder||qi===0)window.ecoleOrder=shuffle(ecoleQuiz);let item=window.ecoleOrder[qi%window.ecoleOrder.length];$('quizCount').textContent='1re année · L’école · Question '+(qi+1)+' · Score : '+score;$('question').textContent=item[0];$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';const schoolOptions=shuffle([item[1],...item[2].filter(opt=>opt!==item[1]).slice(0,3)]);schoolOptions.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===item[1]){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+item[1];$('quizCount').textContent='1re année · L’école · Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(b)});return}if(!list.length){$('question').textContent='Aucun mot pour cette sélection';$('answers').innerHTML='';return}const isVerb=$('topic').value==='verbs';$('verbQuizSettings').classList.toggle('hidden',!isVerb);let w=list[qi%list.length];let direction=isVerb?$('verbDirection').value:'fr-en';if(direction==='mixed')direction=Math.random()<.5?'fr-en':'en-fr';let prompt=direction==='fr-en'?'Que veut dire « '+w.fr+' » ?':'Comment dit-on « '+w.en+' » en français ?';let correct=direction==='fr-en'?w.en:w.fr;let pool=shuffle(list.filter(x=>x!==w).map(x=>direction==='fr-en'?x.en:x.fr));let opts=shuffle([correct,...pool.slice(0,3)]);$('quizCount').textContent=(isVerb?($('verbLevel').value==='junior'?'Junior Cycle':'Leaving Certificate')+' · ':'')+'Question '+(qi+1)+' · Score : '+score;$('question').textContent=prompt;$('quizFeedback').textContent='';$('quizNext').classList.add('hidden');$('answers').innerHTML='';opts.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{[...$('answers').children].forEach(x=>x.disabled=true);if(opt===correct){score++;$('quizFeedback').textContent='Bravo ! C’est correct ! 🎉'}else $('quizFeedback').textContent='La bonne réponse est : '+correct;$('quizCount').textContent=(isVerb?($('verbLevel').value==='junior'?'Junior Cycle':'Leaving Certificate')+' · ':'')+'Question '+(qi+1)+' · Score : '+score;$('quizNext').classList.remove('hidden')};$('answers').append(b)})}
+$('speakQuestion').onclick=()=>speakFrench($('question').textContent,0.88);$('speakQuestionSlow').onclick=()=>speakFrench($('question').textContent,0.62);
+$('quizNext').onclick=()=>{const total=$('topic').value==='ecole'?ecoleQuiz.length:Math.max(list.length,1);qi=(qi+1)%total;showQuiz()};
+function startMatch(){selected=null;matched=0;if(list.length<2){$('pairs').textContent='Choisis un thème avec au moins deux mots.';return}let chosen=shuffle(list).slice(0,Math.min(6,list.length));matchList=shuffle([...chosen.map((w,i)=>({id:i,side:'fr',text:w.fr})),...chosen.map((w,i)=>({id:i,side:'en',text:w.en}))]);$('pairs').innerHTML='';$('matchFeedback').textContent='';matchList.forEach((w,i)=>{let b=document.createElement('button');b.textContent=w.text;b.onclick=()=>choosePair(i,b);$('pairs').append(b)})}
+function choosePair(i,b){if(b.disabled)return;if(selected===null){selected={i,b};b.classList.add('selected');return}let first=selected;first.b.classList.remove('selected');if(first.i===i){selected=null;return}let a=matchList[first.i],c=matchList[i];if(a.id===c.id&&a.side!==c.side){first.b.classList.add('done');b.classList.add('done');first.b.disabled=b.disabled=true;matched++;$('matchFeedback').textContent=matched===matchList.length/2?'Excellent ! Toutes les paires sont trouvées ! 🏆':'Bien joué !'}else $('matchFeedback').textContent='Essaie encore !';selected=null}
+$('restartMatch').onclick=startMatch;
+function showSpell(){if(!list.length){$('spellQuestion').textContent='Aucun mot pour cette sélection';$('numberSpellAudio').classList.add('hidden');return}let w=list[si%list.length];const isNumber=$('topic').value==='numbers';$('numberSpellAudio').classList.toggle('hidden',!isNumber);$('spellCount').textContent='Mot '+(si+1)+' / '+list.length;$('spellQuestion').textContent=isNumber?'Écoute le nombre et écris-le en chiffres.':'Translate : '+w.en;$('spellAnswer').value='';$('spellFeedback').textContent='';if(isNumber){$('speakSpellNumber').onclick=()=>speakFrench(w.fr,0.82);$('speakSpellNumberSlow').onclick=()=>speakFrench(w.fr,0.58)}}
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'");
+$('checkSpell').onclick=()=>{if(!list.length)return;let w=list[si%list.length],isNumber=$('topic').value==='numbers',correct=isNumber?w.en:w.fr;$('spellFeedback').textContent=norm($('spellAnswer').value)===norm(correct)?'Bravo ! Bonne réponse ! ⭐':'La bonne réponse est : '+correct};
+$('spellAnswer').onkeydown=e=>{if(e.key==='Enter')$('checkSpell').click()};$('nextSpell').onclick=()=>{if(list.length){si=(si+1)%list.length;showSpell()}};
+function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));['flash','quiz','match','spell'].forEach(x=>$(x+'Panel').classList.toggle('hidden',x!==t));if(t==='match')startMatch();if(t==='quiz')showQuiz();if(t==='spell')showSpell()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function refresh(){list=filtered();fi=qi=si=score=0;window.ecoleOrder=null;flipped=false;showFlash();if(tab==='quiz')showQuiz();if(tab==='match')startMatch();if(tab==='spell')showSpell()}
+$('year').onchange=refresh;$('topic').onchange=refresh;$('verbLevel').onchange=()=>{qi=0;score=0;showQuiz()};$('verbDirection').onchange=()=>{qi=0;score=0;showQuiz()};refresh();
+
+/* Le Mot Mystère – vocabulaire contrôlé par niveau CECRL */
+(()=>{
+const banks={
+jc:['ARBRE','PLAGE','LIVRE','POMME','CHIEN','PORTE','TABLE','ECOLE','VILLE','ROUTE','REPAS','SPORT','HIVER','NEIGE','PLUIE','DANSE','PHOTO','JEUNE','GRAND','BELLE','PETIT','ROUGE','BLANC','JAUNE','FLEUR','FRERE','TANTE','ONCLE','MERE','PERE','AMIE','VOIT','NOIRE','LUNDI','MARDI','AVRIL','AOUT','JUIN','MAI','MIDI','NUITS','TRAIN','AVION','BATEAU','VACHE','LAPIN','TIGRE','CHEVAL','OISEAU','POULE'],
+lc:['CHOIX','ENVIE','SANTE','MONDE','LANGUE','SEJOUR','CALME','BRUIT','DOUTE','LIBRE','CAUSE','EFFET','DROIT','VIVRE','TENIR','OFFRE','PARTI','SUIVI','AIDER','AGIR','BUTER','DEBAT','VRAI','FAUTE','RISQUE','LIENS','IMAGE','AVIS','AVOIR','ETUDE','FUTUR','ESPOIR','CLIMAT','ECOLO','GENRE','MEDIA','PEINE','ENVIE','FIER','FORCE','HABIT','HUMAN']
+};
+const normWord=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/Œ/g,'OE').replace(/Æ/g,'AE').toUpperCase().replace(/[^A-Z]/g,'');
+let target='',attempt=0,finished=false,history=[],keyStates={};
+const board=$('wordleBoard'),input=$('wordleGuess'),message=$('wordleMessage'),keyboard=$('wordleKeyboard');
+function newGame(){
+const level=$('wordleLevel').value,bank=banks[level].filter(w=>normWord(w).length===5);
+target=bank[Math.floor(Math.random()*bank.length)];attempt=0;finished=false;history=[];keyStates={};
+input.value='';input.disabled=false;$('wordleSubmit').disabled=false;
+message.textContent='Bonne chance !';board.innerHTML='';keyboard.innerHTML='';
+for(let r=0;r<6;r++){const row=document.createElement('div');row.className='wordle-row';for(let c=0;c<5;c++){const cell=document.createElement('div');cell.className='wordle-cell';cell.id='wordle-'+r+'-'+c;row.appendChild(cell)}board.appendChild(row)}
+[['A','Z','E','R','T','Y','U','I','O','P'],['Q','S','D','F','G','H','J','K','L','M'],['EFFACER','W','X','C','V','B','N','ENTRER']].forEach(keys=>{
+const row=document.createElement('div');row.className='wordle-keyrow';
+keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='wordle-key';b.textContent=k;b.dataset.key=k;b.onclick=()=>{if(k==='ENTRER')submit();else if(k==='EFFACER')input.value=input.value.slice(0,-1);else addLetter(k)};row.appendChild(b)});keyboard.appendChild(row)
+});
+}
+function addLetter(k){if(finished)return;const v=normWord(input.value);if(v.length<5)input.value=v+k}
+function evaluate(guess){
+const result=Array(5).fill('absent'),remaining=target.split('');
+for(let i=0;i<5;i++){if(guess[i]===target[i]){result[i]='correct';remaining[i]=null}}
+for(let i=0;i<5;i++){if(result[i]!=='correct'){const j=remaining.indexOf(guess[i]);if(j!==-1){result[i]='present';remaining[j]=null}}}
+return result
+}
+function submit(){
+if(finished)return;const guess=normWord(input.value);
+if(guess.length!==5){message.textContent='Entre un mot de cinq lettres.';return}
+const result=evaluate(guess);history.push({guess,result});
+for(let i=0;i<5;i++){$('wordle-'+attempt+'-'+i).textContent=guess[i];$('wordle-'+attempt+'-'+i).classList.add(result[i]);}
+result.forEach((state,i)=>{const letter=guess[i],old=keyStates[letter];if(state==='correct'||(state==='present'&&old!=='correct')||(!old&&state==='absent'))keyStates[letter]=state});
+keyboard.querySelectorAll('button[data-key]').forEach(b=>{if(keyStates[b.dataset.key])b.classList.add(keyStates[b.dataset.key])});
+attempt++;input.value='';
+if(guess===target){finished=true;message.textContent='Bravo ! Tu as trouvé le mot ! 🎉';}
+else if(attempt===6){finished=true;message.textContent='Bien essayé ! Le mot était : '+target+'.';}
+else message.textContent='Pas encore ! Il te reste '+(6-attempt)+' essai(s).';
+if(finished){input.disabled=true;$('wordleSubmit').disabled=true}
+}
+$('wordleNew').addEventListener('click',newGame);
+$('wordleLevel').addEventListener('change',newGame);
+$('wordleSubmit').addEventListener('click',submit);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')submit();else if(e.key==='Backspace'){}else if(/^[a-zA-ZÀ-ÿ]$/.test(e.key)){e.preventDefault();addLetter(e.key)}});
+newGame();
+})();
+
+</script></body></html>
