@@ -260,7 +260,6 @@ body.large-text{font-size:20px}
     <p class="movement-adapt"><strong>À adapter :</strong> <span id="movementAdaptation">Restez assis si nécessaire et utilisez une balle légère. Assurez-vous d’avoir suffisamment d’espace.</span></p>
     <div class="actions">
       <button type="button" id="movementNext">🎲 Une autre idée</button>
-      <button type="button" class="secondary" id="movementListen">🔊 Écouter le nom</button>
     </div>
     <p class="movement-count" id="movementDailyLabel">Idée du jour</p>
   </article>
@@ -415,7 +414,6 @@ function showMovement(){
  $('movementDailyLabel').textContent='Idée '+(movementIndex+1)+' sur '+movementIdeas.length+' · Change automatiquement chaque jour';
 }
 $('movementNext').addEventListener('click',()=>{movementIndex=(movementIndex+1)%movementIdeas.length;showMovement()});
-$('movementListen').addEventListener('click',()=>speakFrench($('movementName').textContent,0.82));
 showMovement();
 
 /* Mobile navigation menu */
