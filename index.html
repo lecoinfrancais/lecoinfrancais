@@ -407,8 +407,19 @@ $('idiomListenSlow').onclick=()=>speakFrench(idiomToday[0],0.58);
 
 $('greeting').textContent=['Salut tout le monde !','Bonjour !','Coucou !','Bienvenue !'][Math.floor(Math.random()*4)];
 for(let i=1;i<=31;i++){let o=document.createElement('option');o.textContent=i;$('date').append(o)}
+const frenchDays=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const frenchMonths=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const today=new Date();
+$('day').value=frenchDays[today.getDay()];
+$('date').value=String(today.getDate());
+$('month').value=frenchMonths[today.getMonth()];
 $('personality').onchange=()=> $('personalitySentence').textContent='Je suis '+$('personality').value+'.';
-$('checkinBtn').onclick=()=>$('checkinResult').textContent='🎉 Bravo ! +10 points ⭐';
+$('checkinBtn').onclick=()=>{
+ const chosenDay=$('day').value,chosenDate=Number($('date').value),chosenMonth=$('month').value;
+ const isToday=chosenDay===frenchDays[today.getDay()]&&chosenDate===today.getDate()&&chosenMonth===frenchMonths[today.getMonth()];
+ if(!isToday){$('checkinResult').textContent='❌ Ce n’est pas la date d’aujourd’hui. Vérifie le jour, la date et le mois, puis réessaie !';$('checkinResult').style.color='#9b1c1c';return;}
+ $('checkinResult').textContent='🎉 Bravo ! La date est correcte. +10 points ⭐';$('checkinResult').style.color='#14532d';
+};
 const words=[
 ['maison',[1,2,3],'la maison','the house'],['maison',[1,2,3],'la chambre','the bedroom'],['maison',[1,2,3],'la cuisine','the kitchen'],['maison',[1,2,3],'le salon','the living room'],['maison',[1,2,3],'la salle de bains','the bathroom'],['maison',[2,3,5],'le jardin','the garden'],['maison',[2,3,5],'à côté de','next to'],
 ['famille',[1,2,3],'la mère','the mother'],['famille',[1,2,3],'le père','the father'],['famille',[1,2,3],'la sœur','the sister'],['famille',[1,2,3],'le frère','the brother'],['famille',[1,2,3],'les parents','the parents'],['famille',[2,3,5],'les grands-parents','the grandparents'],['famille',[2,3,5],'la fille','the daughter'],
