@@ -789,7 +789,7 @@ leaving:[
 ]};
 const DAILY_LIMIT=10,day=new Date().toLocaleDateString('en-CA');
 let level='junior',daily=[],dailyIndex=0,chosen=[],tiles=[],score=0,tries=0;
-const norm=s=>s.toLocaleLowerCase('fr').replace(/[’‘]/g,"'").replace(/[.!?;:,]/g,'').replace(/\\s+/g,' ').trim();
+const norm=s=>s.toLocaleLowerCase('fr').replace(/[’‘]/g,"'").replace(/[.!?;:,]/g,'').replace(/\s+/g,' ').trim();
 const seedOrder=(arr,seed)=>{let x=seed>>>0;const out=arr.slice();for(let i=out.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;const j=x%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;};
 const storageKey=()=> 'lcf-sentence-progress-'+day+'-'+level;
 function save(){try{localStorage.setItem(storageKey(),JSON.stringify({dailyIndex,score,tries}));}catch(e){}}
@@ -797,7 +797,7 @@ function loadProgress(){try{const p=JSON.parse(localStorage.getItem(storageKey()
 function updateScore(){$('sentenceScore').textContent=score+' / '+tries;const count=$('sentenceDailyCount');if(count)count.textContent=Math.min(dailyIndex+1,DAILY_LIMIT)+' / '+DAILY_LIMIT;}
 function finishDay(){chosen=[];tiles=[];$('sentenceEnglish').textContent='Bravo ! Tu as terminé les 10 phrases du jour.';$('sentenceAnswer').replaceChildren();$('sentenceTiles').replaceChildren();$('sentenceFeedback').textContent='Reviens demain pour découvrir 10 nouvelles phrases !';$('sentenceDailyCount').textContent='10 / 10';}
 function draw(){if(dailyIndex>=DAILY_LIMIT){finishDay();return;}const item=daily[dailyIndex];$('sentenceEnglish').textContent=item[0];$('sentenceAnswer').replaceChildren();if(!chosen.length){const s=document.createElement('span');s.className='sentence-placeholder';s.textContent='Clique sur les mots ci-dessous…';$('sentenceAnswer').append(s);}chosen.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='sentence-word';b.textContent=w;b.onclick=()=>{tiles.push(w);chosen.splice(i,1);draw();};$('sentenceAnswer').append(b);});$('sentenceTiles').replaceChildren();tiles.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{chosen.push(w);tiles.splice(i,1);draw();};$('sentenceTiles').append(b);});}
-function loadQuestion(){chosen=[];if(dailyIndex>=DAILY_LIMIT){finishDay();return;}tiles=shuffleWords(daily[dailyIndex][1].match(/[^\\s]+/g));draw();$('sentenceFeedback').textContent='Remets les mots dans le bon ordre.';updateScore();save();}
+function loadQuestion(){chosen=[];if(dailyIndex>=DAILY_LIMIT){finishDay();return;}tiles=shuffleWords(daily[dailyIndex][1].match(/[^\s]+/g));draw();$('sentenceFeedback').textContent='Remets les mots dans le bon ordre.';updateScore();save();}
 function shuffleWords(a){return seedOrder(a,Math.floor(Math.random()*4294967295));}
 function setup(){const levelSeed=(day+'-'+level).split('').reduce((h,ch)=>((h*31)+ch.charCodeAt(0))>>>0,7);daily=seedOrder(banks[level].map((item,i)=>({item,original:i})),levelSeed).slice(0,DAILY_LIMIT).map(x=>x.item);loadProgress();loadQuestion();}
 $('sentenceLevel').onchange=e=>{level=e.target.value;setup();};
